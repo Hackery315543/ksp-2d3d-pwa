@@ -3,534 +3,572 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KSP 2D/3D Live</title>
-  <meta name="theme-color" content="#0b1120" />
+  <title>KSP 2D/3D Live PWA</title>
+  <meta name="theme-color" content="#070d19" />
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #131c31;
-      --card2: #1a2642;
+      --bg: #070d19;
+      --card: #111b30;
+      --card2: #172440;
       --accent: #00e5ff;
       --gold: #fbbf24;
       --green: #10b981;
       --red: #ef4444;
+      --purple: #a855f7;
+      --blue: #2563eb;
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: rgba(255,255,255,0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Noto Sans Myanmar", sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; }
-    .container { max-width: 480px; margin: 0 auto; padding: 12px; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; }
+    .app-wrap { max-width: 460px; margin: 0 auto; padding: 12px; }
 
-    /* Header */
-    .header { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), #2563eb); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #000; font-size: 16px; box-shadow: 0 0 12px rgba(0,229,255,0.4); }
-    .brand h1 { font-size: 16px; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; }
-    .brand .date { font-size: 11px; color: var(--muted); }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .bal-badge { background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.4); color: var(--green); padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-    .icon-btn { background: var(--card2); border: 1px solid var(--border); color: var(--text); width: 36px; height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; }
+    /* Top App Header */
+    .top-bar { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 10px 12px; margin-bottom: 12px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .app-logo { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #fbbf24, #d97706); color: #111; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(251,191,36,0.25); }
+    .brand-title { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--green); display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    .top-right { display: flex; align-items: center; gap: 8px; }
+    .wallet-pill { background: var(--card2); border: 1px solid rgba(251,191,36,0.35); color: var(--gold); padding: 6px 10px; border-radius: 12px; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+    .gear-btn { width: 36px; height: 36px; border-radius: 12px; background: var(--card2); border: 1px solid var(--border); color: var(--text); font-size: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
-    /* Sections */
-    .page { display: none; animation: fadeIn 0.2s ease; }
+    /* Pages */
+    .page { display: none; animation: fadeIn 0.18s ease; }
     .page.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Live Box */
-    .live-hero { background: linear-gradient(145deg, #131c31, #0f172a); border: 1px solid rgba(0,229,255,0.25); border-radius: 20px; padding: 18px; text-align: center; margin-bottom: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
-    .live-num { font-size: 64px; font-weight: 900; color: var(--accent); text-shadow: 0 0 20px rgba(0,229,255,0.5); line-height: 1.1; }
-    .live-meta { display: flex; justify-content: center; gap: 16px; margin-top: 8px; font-size: 12px; color: var(--muted); }
-    .live-meta span strong { color: var(--text); }
-    .status-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(239,68,68,0.15); color: #f87171; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #ef4444; animation: pulse 1.2s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+    /* Hero Live Box (Matches 1000109595.jpg) */
+    .hero-box { background: linear-gradient(160deg, #12203b, #0c1526); border: 1px solid rgba(56,189,248,0.22); border-radius: 22px; padding: 16px; margin-bottom: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+    .hero-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #34d399; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-bottom: 10px; }
+    .hero-main { display: flex; justify-content: space-between; align-items: center; }
+    .hero-num-wrap { display: flex; align-items: baseline; gap: 8px; }
+    .hero-num { font-size: 62px; font-weight: 900; color: #38bdf8; line-height: 1; text-shadow: 0 0 18px rgba(56,189,248,0.35); }
+    .hero-start { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .badge-2d-live { width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fde68a, #f59e0b 65%, #b45309); border: 3px solid rgba(254,243,199,0.7); color: #111827; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; box-shadow: 0 0 20px rgba(245,158,11,0.45); }
+    .badge-2d-live .b-big { font-size: 18px; line-height: 1; }
+    .badge-2d-live .b-sub { font-size: 10px; letter-spacing: 1px; margin-top: 2px; }
+    .hero-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+    .hero-foot strong { color: var(--text); }
 
-    /* Session Cards */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .s-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; position: relative; }
-    .s-card .time { font-size: 12px; color: var(--gold); font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .s-card .check { color: var(--green); font-weight: 900; font-size: 14px; }
-    .s-card .res { font-size: 26px; font-weight: 800; color: var(--text); }
-    .s-card .sub { font-size: 11px; color: var(--muted); margin-top: 4px; display: flex; justify-content: space-between; }
+    /* Notice Bar */
+    .notice-bar { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 12px; }
+    .notice-pill { background: rgba(244,63,94,0.18); color: #fb7185; border: 1px solid rgba(244,63,94,0.35); padding: 2px 8px; border-radius: 8px; font-weight: 700; white-space: nowrap; font-size: 11px; }
+    .notice-text { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Raised Menu Buttons */
-    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-    .btn-3d { background: linear-gradient(180deg, #1e2d4f, #131c31); border: 1px solid rgba(0,229,255,0.2); border-bottom: 4px solid #0a101d; border-radius: 16px; padding: 18px 10px; color: var(--text); font-size: 15px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: transform 0.1s; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-    .btn-3d:active { transform: translateY(2px); border-bottom-width: 2px; }
-    .btn-3d.primary { background: linear-gradient(180deg, #00c4db, #008ca3); border-color: #67e8f9; border-bottom-color: #005b6b; color: #001318; }
-    .btn-3d.gold { background: linear-gradient(180deg, #f59e0b, #b45309); border-color: #fcd34d; border-bottom-color: #78350f; color: #000; }
-    .btn-3d span.ico { font-size: 24px; }
+    /* 2x2 Feature Cards (Matches 1000109595.jpg) */
+    .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .feat-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px 12px; text-align: center; cursor: pointer; transition: transform 0.12s, border-color 0.12s; }
+    .feat-card:active { transform: scale(0.98); }
+    .feat-icon { width: 52px; height: 52px; border-radius: 16px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; }
+    .ic-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .ic-green { background: linear-gradient(135deg, #10b981, #047857); }
+    .ic-gold { background: linear-gradient(135deg, #f59e0b, #b45309); }
+    .ic-purple { background: linear-gradient(135deg, #a855f7, #6d28d9); }
+    .feat-title { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+    .feat-sub { font-size: 11px; color: var(--muted); }
 
-    /* Quick Picks */
-    .qp-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .qp-btn { background: var(--card2); border: 1px solid var(--border); color: var(--text); padding: 7px 10px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .qp-btn.active, .qp-btn:active { background: var(--accent); color: #000; }
+    /* Full-width Clean Bet Bar (No extra text) */
+    .bet-cta-bar { background: linear-gradient(90deg, #172544, #1e325c); border: 1px solid rgba(56,189,248,0.3); border-radius: 18px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; margin-bottom: 12px; }
+    .bet-cta-bar:active { transform: scale(0.99); }
+    .bet-cta-left { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; color: var(--text); }
+    .bet-cta-ico { width: 32px; height: 32px; border-radius: 10px; background: rgba(244,63,94,0.2); color: #fb7185; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .bet-cta-arrow { color: var(--muted); font-size: 18px; font-weight: 700; }
 
-    /* Number Grid */
-    .num-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 12px; }
-    .num-cell { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 0; text-align: center; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text); }
-    .num-cell.selected { background: var(--gold); color: #000; border-color: #fef08a; box-shadow: 0 0 8px rgba(251,191,36,0.5); }
+    /* Session Timetable Cards */
+    .session-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .sess-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
+    .sess-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+    .sess-check { color: var(--green); font-size: 14px; font-weight: 900; }
+    .sess-num { font-size: 26px; font-weight: 900; color: var(--text); }
+    .sess-bot { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-    /* Betting Bar */
-    .bet-bar { background: var(--card); border: 1px solid var(--accent); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .row { display: flex; gap: 8px; align-items: center; }
-    input, select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 14px; outline: none; }
+    /* Cards & Controls */
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+    .panel-title { font-size: 15px; font-weight: 800; color: var(--gold); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .qp-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .qp-btn { background: var(--card2); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .qp-btn:active { background: var(--accent); color: #000; }
+    .grid-10 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 12px; }
+    .n-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 0; text-align: center; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .n-box.sel { background: var(--gold); color: #000; border-color: #fef08a; }
+    input, select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 12px; font-size: 14px; outline: none; }
     input:focus { border-color: var(--accent); }
-    .action-btn { width: 100%; background: linear-gradient(90deg, var(--accent), #3b82f6); color: #000; border: none; padding: 12px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; }
-    .action-btn.green { background: linear-gradient(90deg, #10b981, #059669); color: #fff; }
-    .action-btn.red { background: linear-gradient(90deg, #ef4444, #b91c1c); color: #fff; }
+    .btn-main { width: 100%; background: linear-gradient(90deg, #00e5ff, #2563eb); color: #041018; border: none; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 900; cursor: pointer; }
+    .btn-green { width: 100%; background: linear-gradient(90deg, #10b981, #059669); color: #fff; border: none; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .btn-red { width: 100%; background: linear-gradient(90deg, #ef4444, #b91c1c); color: #fff; border: none; padding: 11px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
 
-    /* Card */
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-    .card h3 { font-size: 15px; color: var(--gold); margin-bottom: 10px; }
+    .receiver-card { background: rgba(0,229,255,0.08); border: 1px dashed var(--accent); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .receiver-num { font-size: 18px; font-weight: 900; color: var(--accent); }
+    .copy-btn { background: var(--card2); border: 1px solid var(--accent); color: var(--accent); padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .item-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; font-size: 12px; }
 
-    /* Owner Receiver Box */
-    .receiver-box { background: rgba(0,229,255,0.08); border: 1px dashed var(--accent); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-    .receiver-phone { font-size: 18px; font-weight: 900; color: var(--accent); letter-spacing: 0.5px; }
-    .copy-mini { background: var(--card2); border: 1px solid var(--accent); color: var(--accent); padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    /* Bottom Nav (Matches 1000109595.jpg) */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0a1222; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 6px; z-index: 60; }
+    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer; padding: 4px 12px; }
+    .nav-btn.active { color: #38bdf8; }
+    .nav-btn .ni { font-size: 18px; }
 
-    /* Bottom Nav */
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 50; }
-    .nav-item { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer; padding: 4px 10px; }
-    .nav-item.active { color: var(--accent); }
-    .nav-item span.ico { font-size: 18px; }
-
-    /* Modal */
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    /* Modal & Toast */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 120; }
     .modal-bg.active { display: flex; }
-    .modal { background: var(--card); border: 1px solid var(--accent); border-radius: 18px; padding: 18px; width: 100%; max-width: 380px; }
-    .modal h3 { color: var(--gold); margin-bottom: 10px; font-size: 16px; }
-    .list-item { background: var(--bg); padding: 10px; border-radius: 10px; margin-bottom: 8px; font-size: 12px; border: 1px solid var(--border); }
-    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #10b981; color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13px; font-weight: 700; z-index: 200; display: none; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+    .modal-box { background: var(--card); border: 1px solid var(--accent); border-radius: 18px; padding: 18px; width: 100%; max-width: 380px; }
+    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #10b981; color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13px; font-weight: 700; z-index: 200; display: none; }
   </style>
 </head>
 <body>
 
 <div id="toast" class="toast"></div>
 
-<div class="container">
+<div class="app-wrap">
   <!-- Header -->
-  <div class="header">
-    <div class="brand">
-      <div class="logo">KSP</div>
+  <div class="top-bar">
+    <div class="brand-left">
+      <div class="app-logo">KSP</div>
       <div>
-        <h1>KSP 2D/3D Live</h1>
-        <div class="date" id="liveDate">17/12/2026 • --:--:--</div>
+        <div class="brand-title">KSP 2D/3D Live</div>
+        <div class="brand-sub"><span class="live-dot"></span><span id="headerDate">17/12/2026</span></div>
       </div>
     </div>
-    <div class="header-actions">
-      <div class="bal-badge" id="userBalance">0 Ks</div>
-      <button class="icon-btn" onclick="openAdminModal()" title="Admin">⚙️</button>
+    <div class="top-right">
+      <div class="wallet-pill" onclick="openPage('wallet')">💳 <span id="balText">25,000 Ks</span></div>
+      <button class="gear-btn" onclick="openAdmin()" title="Admin">⚙️</button>
     </div>
   </div>
 
   <!-- HOME PAGE -->
   <div id="page-home" class="page active">
-    <div class="live-hero">
-      <div class="status-pill"><div class="dot"></div> LIVE • <span id="countdown">စောင့်ဆိုင်းနေသည်</span></div>
-      <div class="live-num" id="mainLiveNum">84</div>
-      <div class="live-meta">
-        <span>SET: <strong id="liveSet">1,452.84</strong></span>
-        <span>VALUE: <strong id="liveVal">42,108.15</strong></span>
+    <div class="hero-box">
+      <div class="hero-tag">((•)) ယနေ့ 2D Live • <span id="heroDate">17/12/2026</span></div>
+      <div class="hero-main">
+        <div class="hero-num-wrap">
+          <div class="hero-num" id="heroNum">03</div>
+          <div class="hero-start">9:30 AM Start</div>
+        </div>
+        <div class="badge-2d-live">
+          <div class="b-big">2D</div>
+          <div class="b-sub">LIVE</div>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <span>🕒 <strong id="clockText">11:32:38</strong></span>
+        <span>⏳ ပွဲပိတ်: <strong id="closeTimer">04:04</strong></span>
       </div>
     </div>
 
-    <div class="grid-2" id="sessionGrid"></div>
+    <div class="notice-bar">
+      <span class="notice-pill">အသိပေးချက်</span>
+      <span class="notice-text">နေ့စဉ် 2D/3D အထူးလက်ဆောင်များနှင့် VIP ဂဏန်းများ တင်ပေးနေပါသည်။</span>
+    </div>
 
-    <div class="menu-grid">
-      <button class="btn-3d primary" onclick="switchPage('bet')">
-        <span class="ico">🎯</span>
+    <div class="feature-grid">
+      <div class="feat-card" onclick="openPage('live')">
+        <div class="feat-icon ic-blue">🖥️</div>
+        <div class="feat-title">Live ကြည့်ရန်</div>
+        <div class="feat-sub">တိုက်ရိုက် 2D/3D</div>
+      </div>
+      <div class="feat-card" onclick="openPage('calendar')">
+        <div class="feat-icon ic-green">📅</div>
+        <div class="feat-title">2D Calendar</div>
+        <div class="feat-sub">နေ့စွဲအလိုက် ရလဒ်</div>
+      </div>
+      <div class="feat-card" onclick="openPage('threeD')">
+        <div class="feat-icon ic-gold">🏆</div>
+        <div class="feat-title">3D ကြည့်ရန်</div>
+        <div class="feat-sub">3D ပေါက်ဂဏန်းစာရင်း</div>
+      </div>
+      <div class="feat-card" onclick="openPage('gift')">
+        <div class="feat-icon ic-purple">🎁</div>
+        <div class="feat-title">2D လက်ဆောင်</div>
+        <div class="feat-sub">VIP နှင့် အတိတ်စာရွက်</div>
+      </div>
+    </div>
+
+    <div class="bet-cta-bar" onclick="openPage('bet')">
+      <div class="bet-cta-left">
+        <div class="bet-cta-ico">🎯</div>
         <span>ထိုးမည်</span>
-      </button>
-      <button class="btn-3d gold" onclick="switchPage('wallet')">
-        <span class="ico">💰</span>
-        <span>ငွေထည့်မည်</span>
-      </button>
-      <button class="btn-3d" onclick="switchPage('tips')">
-        <span class="ico">🎁</span>
-        <span>2D လက်ဆောင်</span>
-      </button>
-      <button class="btn-3d" onclick="switchPage('history')">
-        <span class="ico">📋</span>
-        <span>ထိုးမှတ်တမ်း</span>
-      </button>
+      </div>
+      <div class="bet-cta-arrow">→</div>
+    </div>
+  </div>
+
+  <!-- LIVE TIMETABLE PAGE -->
+  <div id="page-live" class="page">
+    <div class="panel">
+      <div class="panel-title"><span>အချိန်အလိုက် 2D ရလဒ်များ</span><span id="liveSubDate" style="font-size:12px; color:var(--muted);">17/12/2026</span></div>
+      <div class="session-grid" id="sessionCards"></div>
+    </div>
+  </div>
+
+  <!-- CALENDAR PAGE -->
+  <div id="page-calendar" class="page">
+    <div class="panel">
+      <div class="panel-title"><span>2D Calendar • ဒီဇင်ဘာ ၂၀၂၆</span></div>
+      <div class="item-box">📅 <strong>17/12/2026:</strong> 9:30 AM (03) • 12:01 PM (--) • 2:00 PM (--) • 4:30 PM (--)</div>
+      <div class="item-box">📅 <strong>16/12/2026:</strong> 12:01 PM (74) • 4:30 PM (29)</div>
+      <div class="item-box">📅 <strong>15/12/2026:</strong> 12:01 PM (18) • 4:30 PM (62)</div>
+    </div>
+  </div>
+
+  <!-- 3D PAGE -->
+  <div id="page-threeD" class="page">
+    <div class="panel">
+      <div class="panel-title"><span>3D ပေါက်ဂဏန်းစာရင်း</span></div>
+      <div class="item-box">🏆 <strong>နောက်ဆုံးထွက် 3D:</strong> <span style="color:var(--gold); font-size:16px; font-weight:900;">482</span></div>
+      <div class="item-box">📌 <strong>အထူး 3D ခန့်မှန်း:</strong> 842 • 395 • 710 • 564</div>
+    </div>
+  </div>
+
+  <!-- GIFT / VIP PAGE -->
+  <div id="page-gift" class="page">
+    <div class="panel">
+      <div class="panel-title"><span>အတိတ်စာရွက်များ</span></div>
+      <div class="item-box">📄 <strong>ဒီနေ့အထူး:</strong> ထိပ် 0 / 3 • အပူးသတိထားရန်</div>
+      <div class="item-box">🔥 <strong>ညီအစ်ကို:</strong> 01, 12, 23, 34, 89</div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>VIP သီးသန့်</span></div>
+      <div id="vipGate" style="display:flex; gap:8px;">
+        <input type="password" id="vipCodeInput" placeholder="VIP PIN ထည့်ပါ" />
+        <button class="btn-main" style="width:110px;" onclick="checkVip()">ဖွင့်မည်</button>
+      </div>
+      <div id="vipUnlocked" style="display:none; margin-top:8px;">
+        <div class="item-box" style="border-color:var(--gold); color:var(--gold); font-weight:700;">⭐ VIP ဂဏန်း: 03 • 30 • 84 • 48</div>
+      </div>
     </div>
   </div>
 
   <!-- BET PAGE -->
   <div id="page-bet" class="page">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0;">MYANMAR 2D ထိုးကွက်</h3>
-        <span style="font-size:12px; color:var(--accent);" id="selCount">0 ကွက်</span>
+    <div class="panel">
+      <div class="panel-title"><span>2D ထိုးကွက် (00 - 99)</span><span id="pickedCount" style="font-size:12px; color:var(--accent);">0 ကွက်</span></div>
+      <div class="qp-row">
+        <button class="qp-btn" onclick="quickPick('R')">R (ပြန်)</button>
+        <button class="qp-btn" onclick="quickPick('apu')">အပူးစုံ</button>
+        <button class="qp-btn" onclick="quickPick('nyi')">ညီအစ်ကို</button>
+        <button class="qp-btn" onclick="quickPick('power')">ပါဝါ</button>
+        <button class="qp-btn" onclick="quickPick('nakhat')">နက္ခတ်</button>
+        <button class="qp-btn" onclick="quickPick('even')">စုံစုံ</button>
+        <button class="qp-btn" onclick="quickPick('odd')">မမ</button>
+        <button class="qp-btn" onclick="quickPick('clear')" style="color:#f87171;">ရှင်းမည်</button>
       </div>
-
-      <div class="qp-wrap">
-        <button class="qp-btn" onclick="applyQuick('R')">R (ပြန်)</button>
-        <button class="qp-btn" onclick="applyQuick('apu')">အပူးစုံ</button>
-        <button class="qp-btn" onclick="applyQuick('nyi')">ညီအစ်ကို</button>
-        <button class="qp-btn" onclick="applyQuick('power')">ပါဝါ</button>
-        <button class="qp-btn" onclick="applyQuick('nakhat')">နက္ခတ်</button>
-        <button class="qp-btn" onclick="applyQuick('even')">စုံစုံ</button>
-        <button class="qp-btn" onclick="applyQuick('odd')">မမ</button>
-        <button class="qp-btn" onclick="applyQuick('clear')" style="color:var(--red);">ရှင်းမည်</button>
+      <div class="grid-10" id="grid100"></div>
+      <div style="display:flex; gap:8px; margin-bottom:10px; align-items:center;">
+        <input type="number" id="unitAmt" value="500" placeholder="တစ်ကွက်ငွေ" oninput="calcTotal()" />
+        <div style="min-width:105px; text-align:right; font-size:12px;">စုစုပေါင်း<br><strong id="totalAmt" style="color:var(--gold); font-size:14px;">0 Ks</strong></div>
       </div>
+      <button class="btn-main" onclick="placeBet()">ဘောင်ချာ တင်မည်</button>
+    </div>
 
-      <div class="num-grid" id="numGrid"></div>
-
-      <div class="bet-bar">
-        <div class="row">
-          <input type="number" id="betAmount" placeholder="တစ်ကွက်ငွေ (ဥပမာ 500)" value="500" oninput="updateBetSummary()" />
-          <div style="min-width:110px; text-align:right; font-size:13px;">
-            စုစုပေါင်း<br><strong style="color:var(--gold);" id="betTotal">0 Ks</strong>
-          </div>
-        </div>
-        <button class="action-btn" onclick="submitBet()">ထိုးထည့်မည်</button>
-      </div>
+    <div class="panel">
+      <div class="panel-title"><span>ကျွန်ုပ်၏ ထိုးမှတ်တမ်း</span></div>
+      <div id="myBetsBox"><div class="item-box" style="color:var(--muted);">ထိုးမှတ်တမ်း မရှိသေးပါ။</div></div>
     </div>
   </div>
 
   <!-- WALLET PAGE -->
   <div id="page-wallet" class="page">
-    <div class="card" id="accountRegCard">
-      <h3>အကောင့်နှင့် ငွေလက်ခံဖုန်းနံပါတ် ချိတ်ဆက်ရန်</h3>
-      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">ပေါက်ဂဏန်းထွက်ပါက အမြန်ဆုံး ပေးလျော်နိုင်ရန် ဖြည့်သွင်းပေးပါ။</p>
+    <div class="panel" id="regBox">
+      <div class="panel-title"><span>KBZPay / WavePay ဖုန်းနံပါတ် ချိတ်ဆက်ရန်</span></div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">ပေါက်ဂဏန်းထွက်ပါက အမြန်ဆုံး ပေးလျော်နိုင်ရန် အကောင့်အချက်အလက် ဖြည့်သွင်းပါ။</p>
       <div style="display:flex; flex-direction:column; gap:8px;">
-        <select id="payMethod">
+        <select id="wMethod">
           <option value="KBZPay">KBZPay</option>
           <option value="WavePay">WavePay</option>
-          <option value="AYAPay">AYAPay</option>
         </select>
-        <input type="text" id="userName" placeholder="အကောင့်အမည်" />
-        <input type="tel" id="userPhone" placeholder="ဖုန်းနံပါတ် (09xxxxxxxxx)" />
-        <button class="action-btn green" onclick="saveAccount()">အကောင့် သိမ်းဆည်းမည်</button>
+        <input type="text" id="wName" placeholder="အကောင့်အမည်" />
+        <input type="tel" id="wPhone" placeholder="ဖုန်းနံပါတ် (09xxxxxxxxx)" />
+        <button class="btn-green" onclick="saveWalletAcc()">သိမ်းဆည်းမည်</button>
       </div>
     </div>
 
-    <div class="card" id="depositCard" style="display:none;">
-      <h3>ငွေသွင်းမည် (Deposit)</h3>
-
-      <div class="receiver-box">
+    <div class="panel" id="depBox" style="display:none;">
+      <div class="panel-title"><span>ငွေထည့်မည် (Deposit)</span></div>
+      <div class="receiver-card">
         <div style="font-size:11px; color:var(--muted); margin-bottom:4px;">ပိုင်ရှင် ငွေလက်ခံဖုန်းနံပါတ် (KBZPay / WavePay)</div>
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div class="receiver-phone" id="ownerPhone">09409700002</div>
-          <button class="copy-mini" onclick="copyOwnerPhone()">ကူးယူမည်</button>
+          <span class="receiver-num">09409700002</span>
+          <button class="copy-btn" onclick="copyPhone()">ကူးယူမည်</button>
         </div>
       </div>
-
-      <div class="list-item" id="savedAccInfo"></div>
+      <div class="item-box" id="wAccSummary"></div>
       <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
-        <input type="number" id="depAmount" placeholder="ငွေပမာဏ (ဥပမာ 50000)" />
-        <input type="text" id="depLast6" placeholder="လုပ်ငန်းစဉ်အမှတ် (နောက်ဆုံး ၆ လုံး)" maxlength="6" />
-        <button class="action-btn" onclick="submitDeposit()">တင်ပြမည်</button>
-        <button class="qp-btn" style="width:100%;" onclick="editAccount()">အကောင့်အချက်အလက် ပြင်ရန်</button>
+        <input type="number" id="dAmount" placeholder="ငွေပမာဏ (ဥပမာ 10000)" />
+        <input type="text" id="dLast6" placeholder="လုပ်ငန်းစဉ်အမှတ် (နောက်ဆုံး ၆ လုံး)" maxlength="6" />
+        <button class="btn-main" onclick="doDeposit()">ငွေဖြည့်တင်ပြမည်</button>
+        <button class="qp-btn" style="width:100%;" onclick="resetWalletAcc()">အကောင့်ပြင်ရန်</button>
       </div>
-    </div>
-  </div>
-
-  <!-- TIPS / VIP PAGE -->
-  <div id="page-tips" class="page">
-    <div class="card">
-      <h3>အတိတ်စာရွက်များ</h3>
-      <div class="list-item">📅 <strong>ဒီနေ့အထူး:</strong> ထိပ် 3 / 8 • အပူးသတိထားရန်</div>
-      <div class="list-item">🔥 <strong>ညီအစ်ကို:</strong> 34, 43, 89, 98</div>
-    </div>
-
-    <div class="card">
-      <h3>VIP သီးသန့် (Password ခံထားသည်)</h3>
-      <div id="vipLockBox" style="display:flex; gap:8px;">
-        <input type="password" id="vipPinInput" placeholder="VIP PIN ထည့်ပါ" />
-        <button class="action-btn" style="width:120px;" onclick="unlockVip()">ဖွင့်မည်</button>
-      </div>
-      <div id="vipContent" style="display:none; margin-top:10px;">
-        <div class="list-item" style="border-color:var(--gold); color:var(--gold);">
-          ⭐ <strong>VIP ပေါက်ဂဏန်းခန့်မှန်း:</strong> 84 • 48 • 39 • 93
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- HISTORY PAGE -->
-  <div id="page-history" class="page">
-    <div class="card">
-      <h3>ကျွန်ုပ်၏ ထိုးမှတ်တမ်း</h3>
-      <div id="userHistoryList"><p style="font-size:12px; color:var(--muted);">ထိုးမှတ်တမ်း မရှိသေးပါ။</p></div>
     </div>
   </div>
 </div>
 
-<!-- Bottom Navigation -->
+<!-- Bottom Nav -->
 <div class="bottom-nav">
-  <button class="nav-item active" onclick="switchPage('home')" id="nav-home"><span class="ico">🏠</span><span>ပင်မ</span></button>
-  <button class="nav-item" onclick="switchPage('bet')" id="nav-bet"><span class="ico">🎯</span><span>ထိုးမည်</span></button>
-  <button class="nav-item" onclick="switchPage('tips')" id="nav-tips"><span class="ico">🎁</span><span>လက်ဆောင်</span></button>
-  <button class="nav-item" onclick="switchPage('wallet')" id="nav-wallet"><span class="ico">💰</span><span>ပိုက်ဆံအိတ်</span></button>
+  <button class="nav-btn active" id="bnav-home" onclick="openPage('home')"><span class="ni">🏠</span><span>ပင်မ</span></button>
+  <button class="nav-btn" id="bnav-live" onclick="openPage('live')"><span class="ni">🖥️</span><span>Live</span></button>
+  <button class="nav-btn" id="bnav-gift" onclick="openPage('gift')"><span class="ni">🎁</span><span>လက်ဆောင်</span></button>
+  <button class="nav-btn" id="bnav-wallet" onclick="openPage('wallet')"><span class="ni">💳</span><span>ပိုက်ဆံ</span></button>
 </div>
 
 <!-- Admin Modal -->
 <div class="modal-bg" id="adminModal">
-  <div class="modal">
-    <h3>Admin ထိန်းချုပ်ခန်း</h3>
-    <div id="adminLogin">
-      <input type="password" id="adminPinInput" placeholder="Admin PIN (Default: 9999)" style="margin-bottom:8px;" />
-      <div class="row">
-        <button class="action-btn" onclick="loginAdmin()">ဝင်မည်</button>
-        <button class="action-btn red" onclick="closeAdminModal()">ပိတ်မည်</button>
+  <div class="modal-box">
+    <div class="panel-title"><span>Admin ထိန်းချုပ်ခန်း</span></div>
+    <div id="adminAuthBox">
+      <input type="password" id="adminPinField" placeholder="Admin PIN (9999)" style="margin-bottom:8px;" />
+      <div style="display:flex; gap:8px;">
+        <button class="btn-main" onclick="authAdmin()">ဝင်မည်</button>
+        <button class="btn-red" onclick="closeAdmin()">ပိတ်မည်</button>
       </div>
     </div>
-    <div id="adminPanel" style="display:none; max-height:65vh; overflow-y:auto;">
-      <div class="list-item">
-        <label style="font-size:11px; color:var(--muted);">VIP PIN အသစ်ပြောင်းရန်</label>
-        <input type="text" id="newVipPin" placeholder="VIP PIN အသစ်" style="margin-top:4px;" />
+    <div id="adminDashBox" style="display:none; max-height:65vh; overflow-y:auto;">
+      <div class="item-box">
+        <label style="font-size:11px; color:var(--muted);">VIP PIN အသစ်</label>
+        <input type="text" id="editVipPin" style="margin-top:4px;" />
       </div>
-      <div class="list-item">
-        <label style="font-size:11px; color:var(--muted);">Admin PIN အသစ်ပြောင်းရန်</label>
-        <input type="text" id="newAdminPin" placeholder="Admin PIN အသစ်" style="margin-top:4px;" />
+      <div class="item-box">
+        <label style="font-size:11px; color:var(--muted);">Admin PIN အသစ်</label>
+        <input type="text" id="editAdminPin" style="margin-top:4px;" />
       </div>
-      <button class="action-btn green" style="margin-bottom:10px;" onclick="savePins()">PIN များ သိမ်းဆည်းမည်</button>
-      <h4 style="font-size:13px; color:var(--gold); margin-bottom:6px;">အဖွဲ့ဝင်များ၏ ဘောင်ချာစာရင်း</h4>
-      <div id="adminBetsList"></div>
-      <button class="action-btn red" style="margin-top:8px;" onclick="closeAdminModal()">ပိတ်မည်</button>
+      <button class="btn-green" style="margin-bottom:10px;" onclick="updatePins()">PIN များ သိမ်းမည်</button>
+      <div style="font-size:12px; font-weight:800; color:var(--gold); margin-bottom:6px;">ထိုးထားသော ဘောင်ချာများ</div>
+      <div id="adminOrdersBox"></div>
+      <button class="btn-red" style="margin-top:8px;" onclick="closeAdmin()">ပိတ်မည်</button>
     </div>
   </div>
 </div>
 
 <script>
-  const OWNER_PHONE = '09409700002';
-  let selectedNums = new Set();
-  let balance = Number(localStorage.getItem('ksp_bal') || 0);
-  let account = JSON.parse(localStorage.getItem('ksp_acc') || 'null');
-  let bets = JSON.parse(localStorage.getItem('ksp_bets') || '[]');
-  let vipPin = localStorage.getItem('ksp_vip_pin') || '1234';
-  let adminPin = localStorage.getItem('ksp_admin_pin') || '9999';
+  const OWNER_RECEIVER = '09409700002';
+  let picked = new Set();
+  let bal = Number(localStorage.getItem('ksp_v2_bal') ?? 25000);
+  let wAcc = JSON.parse(localStorage.getItem('ksp_v2_acc') || 'null');
+  let orders = JSON.parse(localStorage.getItem('ksp_v2_orders') || '[]');
+  let vipCode = localStorage.getItem('ksp_v2_vip') || '1234';
+  let adminCode = localStorage.getItem('ksp_v2_adm') || '9999';
 
   const POWER = ['05','50','16','61','27','72','38','83','49','94'];
   const NAKHAT = ['07','70','18','81','24','42','35','53','69','96'];
   const APU = ['00','11','22','33','44','55','66','77','88','99'];
   const NYI = ['01','10','12','21','23','32','34','43','45','54','56','65','67','76','78','87','89','98','90','09'];
 
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.style.display = 'block';
-    setTimeout(() => t.style.display = 'none', 2500);
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.style.display = 'block';
+    setTimeout(() => el.style.display = 'none', 2300);
   }
 
-  function copyOwnerPhone() {
-    navigator.clipboard?.writeText(OWNER_PHONE);
-    showToast('ဖုန်းနံပါတ် 09409700002 ကူးယူပြီးပါပြီ');
+  function copyPhone() {
+    navigator.clipboard?.writeText(OWNER_RECEIVER);
+    toast('09409700002 ကူးယူပြီးပါပြီ');
   }
 
-  function switchPage(id) {
+  function openPage(name) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    document.getElementById('page-' + id).classList.add('active');
-    const nav = document.getElementById('nav-' + id);
-    if (nav) nav.classList.add('active');
-    if (id === 'history') renderHistory();
-    if (id === 'wallet') renderWallet();
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const target = document.getElementById('page-' + name);
+    if (target) target.classList.add('active');
+    const bnav = document.getElementById('bnav-' + name);
+    if (bnav) bnav.classList.add('active');
+    if (name === 'wallet') renderWallet();
+    if (name === 'bet') renderMyBets();
   }
 
-  function updateClock() {
+  function tickClock() {
     const now = new Date();
-    const dd = String(now.getDate()).padStart(2,'0');
-    const mm = String(now.getMonth()+1).padStart(2,'0');
-    const yyyy = now.getFullYear();
-    const timeStr = now.toTimeString().slice(0,8);
-    document.getElementById('liveDate').textContent = `${dd}/${mm}/${yyyy} • ${timeStr}`;
+    const d = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+    document.getElementById('headerDate').textContent = d;
+    document.getElementById('heroDate').textContent = d;
+    document.getElementById('liveSubDate').textContent = d;
+    document.getElementById('clockText').textContent = now.toTimeString().slice(0,8);
 
     const curMin = now.getHours() * 60 + now.getMinutes();
     const sessions = [
-      { label: '9:30 AM', min: 9*60+30, res: '--', sub1: 'Modern: 42', sub2: 'Internet: 19' },
-      { label: '12:01 PM', min: 12*60+1, res: '84', sub1: 'SET: 1452.84', sub2: 'Val: 42108' },
-      { label: '2:00 PM', min: 14*60, res: '--', sub1: 'Modern: 65', sub2: 'Internet: 07' },
-      { label: '4:30 PM', min: 16*60+30, res: '51', sub1: 'SET: 1448.51', sub2: 'Val: 51204' }
+      { time: '9:30 AM', min: 9*60+30, val: '03', m: 'Modern: 42', i: 'Internet: 19' },
+      { time: '12:01 PM', min: 12*60+1, val: '--', m: 'SET: --', i: 'Val: --' },
+      { time: '2:00 PM', min: 14*60, val: '--', m: 'Modern: --', i: 'Internet: --' },
+      { time: '4:30 PM', min: 16*60+30, val: '--', m: 'SET: --', i: 'Val: --' }
     ];
-
-    document.getElementById('sessionGrid').innerHTML = sessions.map(s => {
+    document.getElementById('sessionCards').innerHTML = sessions.map(s => {
       const done = curMin >= s.min;
       return `
-        <div class="s-card">
-          <div class="time">${s.label} ${done ? '<span class="check">✓</span>' : ''}</div>
-          <div class="res">${s.res}</div>
-          <div class="sub"><span>${s.sub1}</span><span>${s.sub2}</span></div>
+        <div class="sess-card">
+          <div class="sess-top"><span>${s.time}</span><span class="sess-check">${done ? '✓' : ''}</span></div>
+          <div class="sess-num">${done ? s.val : '--'}</div>
+          <div class="sess-bot"><span>${s.m}</span><span>${s.i}</span></div>
         </div>
       `;
     }).join('');
   }
-  setInterval(updateClock, 1000);
-  updateClock();
+  setInterval(tickClock, 1000);
+  tickClock();
 
-  const numGrid = document.getElementById('numGrid');
+  // Grid 00-99
+  const grid100 = document.getElementById('grid100');
   for (let i = 0; i < 100; i++) {
-    const n = String(i).padStart(2,'0');
-    const div = document.createElement('div');
-    div.className = 'num-cell';
-    div.textContent = n;
-    div.dataset.num = n;
-    div.onclick = () => {
-      if (selectedNums.has(n)) selectedNums.delete(n);
-      else selectedNums.add(n);
-      renderGrid();
+    const num = String(i).padStart(2,'0');
+    const cell = document.createElement('div');
+    cell.className = 'n-box';
+    cell.textContent = num;
+    cell.dataset.n = num;
+    cell.onclick = () => {
+      if (picked.has(num)) picked.delete(num);
+      else picked.add(num);
+      syncGrid();
     };
-    numGrid.appendChild(div);
+    grid100.appendChild(cell);
   }
 
-  function renderGrid() {
-    document.querySelectorAll('.num-cell').forEach(c => {
-      c.classList.toggle('selected', selectedNums.has(c.dataset.num));
-    });
-    updateBetSummary();
+  function syncGrid() {
+    document.querySelectorAll('.n-box').forEach(c => c.classList.toggle('sel', picked.has(c.dataset.n)));
+    calcTotal();
   }
 
-  function applyQuick(type) {
-    if (type === 'clear') selectedNums.clear();
-    else if (type === 'apu') APU.forEach(n => selectedNums.add(n));
-    else if (type === 'nyi') NYI.forEach(n => selectedNums.add(n));
-    else if (type === 'power') POWER.forEach(n => selectedNums.add(n));
-    else if (type === 'nakhat') NAKHAT.forEach(n => selectedNums.add(n));
-    else if (type === 'even') {
-      for (let i=0;i<100;i++) { const s=String(i).padStart(2,'0'); if (Number(s[0])%2===0 && Number(s[1])%2===0) selectedNums.add(s); }
-    } else if (type === 'odd') {
-      for (let i=0;i<100;i++) { const s=String(i).padStart(2,'0'); if (Number(s[0])%2===1 && Number(s[1])%2===1) selectedNums.add(s); }
-    } else if (type === 'R') {
-      const revs = [];
-      selectedNums.forEach(n => revs.push(n[1] + n[0]));
-      revs.forEach(r => selectedNums.add(r));
+  function quickPick(k) {
+    if (k === 'clear') picked.clear();
+    else if (k === 'apu') APU.forEach(x => picked.add(x));
+    else if (k === 'nyi') NYI.forEach(x => picked.add(x));
+    else if (k === 'power') POWER.forEach(x => picked.add(x));
+    else if (k === 'nakhat') NAKHAT.forEach(x => picked.add(x));
+    else if (k === 'even') {
+      for (let i=0;i<100;i++) { const s=String(i).padStart(2,'0'); if (Number(s[0])%2===0 && Number(s[1])%2===0) picked.add(s); }
+    } else if (k === 'odd') {
+      for (let i=0;i<100;i++) { const s=String(i).padStart(2,'0'); if (Number(s[0])%2===1 && Number(s[1])%2===1) picked.add(s); }
+    } else if (k === 'R') {
+      const addList = [];
+      picked.forEach(x => addList.push(x[1] + x[0]));
+      addList.forEach(x => picked.add(x));
     }
-    renderGrid();
+    syncGrid();
   }
 
-  function updateBetSummary() {
-    const amt = Number(document.getElementById('betAmount').value || 0);
-    document.getElementById('selCount').textContent = `${selectedNums.size} ကွက်`;
-    document.getElementById('betTotal').textContent = `${(selectedNums.size * amt).toLocaleString()} Ks`;
+  function calcTotal() {
+    const u = Number(document.getElementById('unitAmt').value || 0);
+    document.getElementById('pickedCount').textContent = `${picked.size} ကွက်`;
+    document.getElementById('totalAmt').textContent = `${(picked.size * u).toLocaleString()} Ks`;
   }
 
-  function submitBet() {
-    if (!account) {
-      showToast('အရင်ဆုံး ငွေထည့်မည်မှ KBZ/Wave အကောင့် ချိတ်ဆက်ပါ');
-      switchPage('wallet');
+  function placeBet() {
+    if (!wAcc) {
+      toast('အရင်ဆုံး KBZPay / WavePay ဖုန်းနံပါတ် ချိတ်ဆက်ပါ');
+      openPage('wallet');
       return;
     }
-    if (selectedNums.size === 0) return showToast('ဂဏန်း အနည်းဆုံး ၁ ကွက် ရွေးပါ');
-    const amt = Number(document.getElementById('betAmount').value || 0);
-    if (amt <= 0) return showToast('ငွေပမာဏ ထည့်သွင်းပါ');
-
-    const total = selectedNums.size * amt;
-    const bet = {
+    if (picked.size === 0) return toast('ဂဏန်း အနည်းဆုံး ၁ ကွက် ရွေးပါ');
+    const u = Number(document.getElementById('unitAmt').value || 0);
+    if (u <= 0) return toast('ထိုးကြေး ထည့်သွင်းပါ');
+    const total = picked.size * u;
+    orders.unshift({
       time: new Date().toLocaleTimeString(),
-      nums: Array.from(selectedNums),
-      amt, total,
-      user: account.name,
-      phone: account.phone,
-      method: account.method
-    };
-    bets.unshift(bet);
-    localStorage.setItem('ksp_bets', JSON.stringify(bets));
-    selectedNums.clear();
-    renderGrid();
-    showToast('ဘောင်ချာ တင်ပြီးပါပြီ ✓');
+      nums: Array.from(picked),
+      unit: u, total,
+      name: wAcc.name,
+      phone: wAcc.phone,
+      method: wAcc.method
+    });
+    localStorage.setItem('ksp_v2_orders', JSON.stringify(orders));
+    picked.clear();
+    syncGrid();
+    renderMyBets();
+    toast('ဘောင်ချာ တင်ပြီးပါပြီ ✓');
   }
 
-  function updateBalanceUI() {
-    document.getElementById('userBalance').textContent = balance.toLocaleString() + ' Ks';
-  }
-  updateBalanceUI();
-
-  function renderWallet() {
-    document.getElementById('ownerPhone').textContent = OWNER_PHONE;
-    if (account) {
-      document.getElementById('accountRegCard').style.display = 'none';
-      document.getElementById('depositCard').style.display = 'block';
-      document.getElementById('savedAccInfo').innerHTML = `<strong>${account.method}:</strong> ${account.name} (${account.phone})`;
-    } else {
-      document.getElementById('accountRegCard').style.display = 'block';
-      document.getElementById('depositCard').style.display = 'none';
-    }
-  }
-
-  function saveAccount() {
-    const method = document.getElementById('payMethod').value;
-    const name = document.getElementById('userName').value.trim();
-    const phone = document.getElementById('userPhone').value.trim();
-    if (!name || !phone) return showToast('အမည်နှင့် ဖုန်းနံပါတ် ပြည့်စုံစွာ ဖြည့်ပါ');
-    account = { method, name, phone };
-    localStorage.setItem('ksp_acc', JSON.stringify(account));
-    renderWallet();
-    showToast('အကောင့် သိမ်းဆည်းပြီးပါပြီ');
-  }
-
-  function editAccount() {
-    document.getElementById('accountRegCard').style.display = 'block';
-    document.getElementById('depositCard').style.display = 'none';
-  }
-
-  function submitDeposit() {
-    const amt = Number(document.getElementById('depAmount').value || 0);
-    const last6 = document.getElementById('depLast6').value.trim();
-    if (amt <= 0 || last6.length < 6) return showToast('ငွေပမာဏနှင့် နောက်ဆုံး ၆ လုံး မှန်ကန်စွာ ဖြည့်ပါ');
-    balance += amt;
-    localStorage.setItem('ksp_bal', balance);
-    updateBalanceUI();
-    document.getElementById('depAmount').value = '';
-    document.getElementById('depLast6').value = '';
-    showToast('ငွေဖြည့်တင်ပြမှု အောင်မြင်ပါသည်');
-  }
-
-  function renderHistory() {
-    const el = document.getElementById('userHistoryList');
-    if (bets.length === 0) {
-      el.innerHTML = '<p style="font-size:12px; color:var(--muted);">ထိုးမှတ်တမ်း မရှိသေးပါ။</p>';
+  function renderMyBets() {
+    const box = document.getElementById('myBetsBox');
+    if (!orders.length) {
+      box.innerHTML = '<div class="item-box" style="color:var(--muted);">ထိုးမှတ်တမ်း မရှိသေးပါ။</div>';
       return;
     }
-    el.innerHTML = bets.map(b => `
-      <div class="list-item">
-        <div style="display:flex; justify-content:space-between; color:var(--gold); font-weight:700;">
-          <span>${b.time}</span><span>${b.total.toLocaleString()} Ks</span>
+    box.innerHTML = orders.map(o => `
+      <div class="item-box">
+        <div style="display:flex; justify-content:space-between; color:var(--gold); font-weight:800;">
+          <span>${o.time}</span><span>${o.total.toLocaleString()} Ks</span>
         </div>
-        <div style="margin-top:4px; color:var(--text);">${b.nums.join(', ')} (တစ်ကွက် ${b.amt})</div>
+        <div style="margin-top:4px;">ဂဏန်း: ${o.nums.join(', ')} (${o.unit} Ks)</div>
       </div>
     `).join('');
   }
 
-  function unlockVip() {
-    if (document.getElementById('vipPinInput').value === vipPin) {
-      document.getElementById('vipLockBox').style.display = 'none';
-      document.getElementById('vipContent').style.display = 'block';
-      showToast('VIP ဖွင့်ပြီးပါပြီ');
-    } else showToast('VIP PIN မှားနေပါသည်');
+  function refreshBal() {
+    document.getElementById('balText').textContent = bal.toLocaleString() + ' Ks';
+  }
+  refreshBal();
+
+  function renderWallet() {
+    if (wAcc) {
+      document.getElementById('regBox').style.display = 'none';
+      document.getElementById('depBox').style.display = 'block';
+      document.getElementById('wAccSummary').innerHTML = `<strong>${wAcc.method}:</strong> ${wAcc.name} • <strong>${wAcc.phone}</strong>`;
+    } else {
+      document.getElementById('regBox').style.display = 'block';
+      document.getElementById('depBox').style.display = 'none';
+    }
   }
 
-  function openAdminModal() {
-    document.getElementById('adminModal').classList.add('active');
+  function saveWalletAcc() {
+    const method = document.getElementById('wMethod').value;
+    const name = document.getElementById('wName').value.trim();
+    const phone = document.getElementById('wPhone').value.trim();
+    if (!name || !phone) return toast('အမည်နှင့် ဖုန်းနံပါတ် ဖြည့်ပါ');
+    wAcc = { method, name, phone };
+    localStorage.setItem('ksp_v2_acc', JSON.stringify(wAcc));
+    renderWallet();
+    toast('အကောင့် ချိတ်ဆက်ပြီးပါပြီ');
   }
-  function closeAdminModal() {
-    document.getElementById('adminModal').classList.remove('active');
+
+  function resetWalletAcc() {
+    document.getElementById('regBox').style.display = 'block';
+    document.getElementById('depBox').style.display = 'none';
   }
-  function loginAdmin() {
-    if (document.getElementById('adminPinInput').value === adminPin) {
-      document.getElementById('adminLogin').style.display = 'none';
-      document.getElementById('adminPanel').style.display = 'block';
-      document.getElementById('newVipPin').value = vipPin;
-      document.getElementById('newAdminPin').value = adminPin;
-      const list = document.getElementById('adminBetsList');
-      list.innerHTML = bets.length ? bets.map(b => `
-        <div class="list-item">
-          <strong>${b.user}</strong> (${b.method}: ${b.phone})<br>
-          ဂဏန်း: ${b.nums.join(', ')}<br>
-          စုစုပေါင်း: <span style="color:var(--green);">${b.total.toLocaleString()} Ks</span>
+
+  function doDeposit() {
+    const amt = Number(document.getElementById('dAmount').value || 0);
+    const l6 = document.getElementById('dLast6').value.trim();
+    if (amt <= 0 || l6.length < 6) return toast('ငွေပမာဏနှင့် နောက်ဆုံး ၆ လုံး မှန်ကန်စွာ ဖြည့်ပါ');
+    bal += amt;
+    localStorage.setItem('ksp_v2_bal', bal);
+    refreshBal();
+    document.getElementById('dAmount').value = '';
+    document.getElementById('dLast6').value = '';
+    toast('ငွေဖြည့်တင်ပြမှု အောင်မြင်ပါသည်');
+  }
+
+  function checkVip() {
+    if (document.getElementById('vipCodeInput').value === vipCode) {
+      document.getElementById('vipGate').style.display = 'none';
+      document.getElementById('vipUnlocked').style.display = 'block';
+      toast('VIP ဖွင့်ပြီးပါပြီ');
+    } else toast('VIP PIN မှားနေပါသည်');
+  }
+
+  function openAdmin() { document.getElementById('adminModal').classList.add('active'); }
+  function closeAdmin() { document.getElementById('adminModal').classList.remove('active'); }
+  function authAdmin() {
+    if (document.getElementById('adminPinField').value === adminCode) {
+      document.getElementById('adminAuthBox').style.display = 'none';
+      document.getElementById('adminDashBox').style.display = 'block';
+      document.getElementById('editVipPin').value = vipCode;
+      document.getElementById('editAdminPin').value = adminCode;
+      const box = document.getElementById('adminOrdersBox');
+      box.innerHTML = orders.length ? orders.map(o => `
+        <div class="item-box">
+          <strong>${o.name}</strong> (${o.method}: ${o.phone})<br>
+          ဂဏန်း: ${o.nums.join(', ')}<br>
+          ငွေ: <span style="color:var(--green); font-weight:800;">${o.total.toLocaleString()} Ks</span>
         </div>
-      `).join('') : '<p style="font-size:12px; color:var(--muted);">ဘောင်ချာ မရှိသေးပါ။</p>';
-    } else showToast('Admin PIN မှားနေပါသည်');
+      `).join('') : '<div class="item-box" style="color:var(--muted);">ဘောင်ချာ မရှိသေးပါ။</div>';
+    } else toast('Admin PIN မှားနေပါသည်');
   }
-  function savePins() {
-    const nv = document.getElementById('newVipPin').value.trim();
-    const na = document.getElementById('newAdminPin').value.trim();
-    if (nv) { vipPin = nv; localStorage.setItem('ksp_vip_pin', vipPin); }
-    if (na) { adminPin = na; localStorage.setItem('ksp_admin_pin', adminPin); }
-    showToast('PIN များ ပြောင်းလဲပြီးပါပြီ');
+  function updatePins() {
+    const nv = document.getElementById('editVipPin').value.trim();
+    const na = document.getElementById('editAdminPin').value.trim();
+    if (nv) { vipCode = nv; localStorage.setItem('ksp_v2_vip', vipCode); }
+    if (na) { adminCode = na; localStorage.setItem('ksp_v2_adm', adminCode); }
+    toast('PIN များ ပြောင်းလဲပြီးပါပြီ');
   }
 </script>
 </body>
