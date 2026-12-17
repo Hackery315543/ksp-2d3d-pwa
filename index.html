@@ -126,7 +126,7 @@
     }
     .live-huge-digit {
       font-size: 86px; font-weight: 900; color: #16a34a; line-height: 1;
-      letter-spacing: -2px; transition: transform 0.15s ease, color 0.15s ease;
+      letter-spacing: -2px; transition: transform 0.14s ease, color 0.14s ease;
     }
     .live-huge-digit.rolling {
       color: #0284c7;
@@ -336,7 +336,7 @@
 
       <div class="live-center-hero">
         <div class="live-huge-digit" id="liveHugeDigit">28</div>
-        <div class="live-upd-txt" id="liveUpdatedLabel">Updated: 17-12-2026 15:00 PM</div>
+        <div class="live-upd-txt" id="liveUpdatedLabel">Updated: --</div>
       </div>
 
       <div class="session-pair-row">
@@ -599,14 +599,14 @@
 <script>
   const RECEIVER_PHONE = '09409700002';
   let selSet = new Set();
-  let bal = Number(localStorage.getItem('ksp_v8_bal') || 0);
-  let userAcc = JSON.parse(localStorage.getItem('ksp_v8_acc') || 'null');
-  let orderList = JSON.parse(localStorage.getItem('ksp_v8_orders') || '[]');
-  let depRequests = JSON.parse(localStorage.getItem('ksp_v8_deps') || '[]');
-  let vipPass = localStorage.getItem('ksp_v8_vip') || '1234';
-  let admPin = localStorage.getItem('ksp_v8_adm') || '9999';
-  let customBanner = localStorage.getItem('ksp_v8_banner') || '';
-  let mediaStore = JSON.parse(localStorage.getItem('ksp_v8_media') || '{"thai":[],"past":[],"vip":[]}');
+  let bal = Number(localStorage.getItem('ksp_v9_bal') || 0);
+  let userAcc = JSON.parse(localStorage.getItem('ksp_v9_acc') || 'null');
+  let orderList = JSON.parse(localStorage.getItem('ksp_v9_orders') || '[]');
+  let depRequests = JSON.parse(localStorage.getItem('ksp_v9_deps') || '[]');
+  let vipPass = localStorage.getItem('ksp_v9_vip') || '1234';
+  let admPin = localStorage.getItem('ksp_v9_adm') || '9999';
+  let customBanner = localStorage.getItem('ksp_v9_banner') || '';
+  let mediaStore = JSON.parse(localStorage.getItem('ksp_v9_media') || '{"thai":[],"past":[],"vip":[]}');
 
   const POWER = ['05','50','16','61','27','72','38','83','49','94'];
   const NAKHAT = ['07','70','18','81','24','42','35','53','69','96'];
@@ -691,7 +691,7 @@
     const u = document.getElementById('bannerUrlInput').value.trim();
     if (!u) return notify('ပုံ Link ထည့်ပါ');
     customBanner = u;
-    localStorage.setItem('ksp_v8_banner', u);
+    localStorage.setItem('ksp_v9_banner', u);
     document.getElementById('topBannerImg').src = u;
     closeBannerModal();
     notify('Banner ပုံ ပြောင်းပြီးပါပြီ');
@@ -701,7 +701,7 @@
     const reader = new FileReader();
     reader.onload = () => {
       customBanner = reader.result;
-      localStorage.setItem('ksp_v8_banner', customBanner);
+      localStorage.setItem('ksp_v9_banner', customBanner);
       document.getElementById('topBannerImg').src = customBanner;
       closeBannerModal();
       notify('Banner ပုံ ပြောင်းပြီးပါပြီ');
@@ -850,7 +850,7 @@
       const r = new FileReader();
       r.onload = () => {
         mediaStore[cat].unshift(r.result);
-        localStorage.setItem('ksp_v8_media', JSON.stringify(mediaStore));
+        localStorage.setItem('ksp_v9_media', JSON.stringify(mediaStore));
         renderGallery(cat);
         notify('ပုံ ထည့်ပြီးပါပြီ');
       };
@@ -923,7 +923,7 @@
     const total = selSet.size * u;
     if (total > bal) return notify('လက်ကျန်ငွေ မလုံလောက်ပါ။ ငွေဖြည့်ပါ။');
     bal -= total;
-    localStorage.setItem('ksp_v8_bal', bal);
+    localStorage.setItem('ksp_v9_bal', bal);
     updateBalBadge();
     orderList.unshift({
       time: new Date().toLocaleTimeString(),
@@ -933,7 +933,7 @@
       phone: userAcc.phone,
       method: userAcc.method
     });
-    localStorage.setItem('ksp_v8_orders', JSON.stringify(orderList));
+    localStorage.setItem('ksp_v9_orders', JSON.stringify(orderList));
     selSet.clear();
     refreshGrid();
     renderMyOrders();
@@ -1006,7 +1006,7 @@
     const phone = document.getElementById('accPhone').value.trim();
     if (!name || !phone) return notify('အမည်နှင့် ဖုန်းနံပါတ် ဖြည့်ပါ');
     userAcc = { method, name, phone };
-    localStorage.setItem('ksp_v8_acc', JSON.stringify(userAcc));
+    localStorage.setItem('ksp_v9_acc', JSON.stringify(userAcc));
     renderWalletView();
     notify('အကောင့် သိမ်းဆည်းပြီးပါပြီ');
   }
@@ -1030,7 +1030,7 @@
       tx6,
       status: 'pending'
     });
-    localStorage.setItem('ksp_v8_deps', JSON.stringify(depRequests));
+    localStorage.setItem('ksp_v9_deps', JSON.stringify(depRequests));
     document.getElementById('depAmt').value = '';
     document.getElementById('depTx6').value = '';
     updateBalBadge();
@@ -1082,8 +1082,8 @@
     if (!req || req.status !== 'pending') return;
     req.status = 'approved';
     bal += req.amount;
-    localStorage.setItem('ksp_v8_bal', bal);
-    localStorage.setItem('ksp_v8_deps', JSON.stringify(depRequests));
+    localStorage.setItem('ksp_v9_bal', bal);
+    localStorage.setItem('ksp_v9_deps', JSON.stringify(depRequests));
     updateBalBadge();
     renderAdminDash();
     if (document.getElementById('page-wallet').classList.contains('active')) renderMyDepHistory();
@@ -1094,7 +1094,7 @@
     const req = depRequests.find(r => r.id === id);
     if (!req || req.status !== 'pending') return;
     req.status = 'rejected';
-    localStorage.setItem('ksp_v8_deps', JSON.stringify(depRequests));
+    localStorage.setItem('ksp_v9_deps', JSON.stringify(depRequests));
     updateBalBadge();
     renderAdminDash();
     if (document.getElementById('page-wallet').classList.contains('active')) renderMyDepHistory();
@@ -1104,8 +1104,8 @@
   function saveAdminSecrets() {
     const nv = document.getElementById('setVipPass').value.trim();
     const na = document.getElementById('setAdmPin').value.trim();
-    if (nv) { vipPass = nv; localStorage.setItem('ksp_v8_vip', vipPass); }
-    if (na) { admPin = na; localStorage.setItem('ksp_v8_adm', admPin); }
+    if (nv) { vipPass = nv; localStorage.setItem('ksp_v9_vip', vipPass); }
+    if (na) { admPin = na; localStorage.setItem('ksp_v9_adm', admPin); }
     notify('Password များ သိမ်းဆည်းပြီးပါပြီ');
   }
 </script>
