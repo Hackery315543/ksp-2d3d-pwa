@@ -81,7 +81,7 @@
     .page.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Home 3x2 3D Menu */
+    /* Home 3x2 3D Embossed Menu */
     .menu-3x2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
     .m-card {
       background: linear-gradient(180deg, #1a2847, #10192e);
@@ -107,9 +107,9 @@
     .ring-main { font-size: 16px; line-height: 1.1; }
     .m-label { font-size: 12px; font-weight: 800; color: var(--text); }
 
-    /* Myanmar 2D Live Screen (Matches Left Side of Reference) */
+    /* Myanmar 2D Live Screen */
     .live-screen-wrap {
-      background: #f8fafc; color: #0f172a;
+      background: #ffffff; color: #0f172a;
       border-radius: 18px; overflow: hidden; margin-bottom: 12px;
       box-shadow: 0 10px 24px rgba(0,0,0,0.45);
     }
@@ -126,9 +126,12 @@
     }
     .live-huge-digit {
       font-size: 86px; font-weight: 900; color: #16a34a; line-height: 1;
-      letter-spacing: -2px;
+      letter-spacing: -2px; transition: transform 0.15s ease, color 0.15s ease;
     }
-    .live-huge-digit.rolling { color: #0284c7; }
+    .live-huge-digit.rolling {
+      color: #0284c7;
+      transform: scale(1.06);
+    }
     .live-upd-txt {
       font-size: 12px; color: #64748b; font-weight: 700; margin-top: 10px;
     }
@@ -167,6 +170,7 @@
     .mi-light-table td.m-col { color: #ea580c; }
     .mi-light-table td.i-col { color: #ea580c; }
     .mi-light-table td.tw-col { color: #16a34a; }
+    .roll-cell { color: #0284c7 !important; }
 
     /* Cards & Result History */
     .sec-card {
@@ -176,7 +180,6 @@
     }
     .sec-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .sec-title { font-size: 15px; font-weight: 800; color: var(--gold); }
-    .date-hdr { font-size: 13px; font-weight: 800; color: var(--accent); margin: 12px 0 6px; }
     .chk-done { color: var(--green); font-weight: 900; }
 
     /* 3D List */
@@ -596,14 +599,14 @@
 <script>
   const RECEIVER_PHONE = '09409700002';
   let selSet = new Set();
-  let bal = Number(localStorage.getItem('ksp_v7_bal') || 0);
-  let userAcc = JSON.parse(localStorage.getItem('ksp_v7_acc') || 'null');
-  let orderList = JSON.parse(localStorage.getItem('ksp_v7_orders') || '[]');
-  let depRequests = JSON.parse(localStorage.getItem('ksp_v7_deps') || '[]');
-  let vipPass = localStorage.getItem('ksp_v7_vip') || '1234';
-  let admPin = localStorage.getItem('ksp_v7_adm') || '9999';
-  let customBanner = localStorage.getItem('ksp_v7_banner') || '';
-  let mediaStore = JSON.parse(localStorage.getItem('ksp_v7_media') || '{"thai":[],"past":[],"vip":[]}');
+  let bal = Number(localStorage.getItem('ksp_v8_bal') || 0);
+  let userAcc = JSON.parse(localStorage.getItem('ksp_v8_acc') || 'null');
+  let orderList = JSON.parse(localStorage.getItem('ksp_v8_orders') || '[]');
+  let depRequests = JSON.parse(localStorage.getItem('ksp_v8_deps') || '[]');
+  let vipPass = localStorage.getItem('ksp_v8_vip') || '1234';
+  let admPin = localStorage.getItem('ksp_v8_adm') || '9999';
+  let customBanner = localStorage.getItem('ksp_v8_banner') || '';
+  let mediaStore = JSON.parse(localStorage.getItem('ksp_v8_media') || '{"thai":[],"past":[],"vip":[]}');
 
   const POWER = ['05','50','16','61','27','72','38','83','49','94'];
   const NAKHAT = ['07','70','18','81','24','42','35','53','69','96'];
@@ -688,7 +691,7 @@
     const u = document.getElementById('bannerUrlInput').value.trim();
     if (!u) return notify('ပုံ Link ထည့်ပါ');
     customBanner = u;
-    localStorage.setItem('ksp_v7_banner', u);
+    localStorage.setItem('ksp_v8_banner', u);
     document.getElementById('topBannerImg').src = u;
     closeBannerModal();
     notify('Banner ပုံ ပြောင်းပြီးပါပြီ');
@@ -698,7 +701,7 @@
     const reader = new FileReader();
     reader.onload = () => {
       customBanner = reader.result;
-      localStorage.setItem('ksp_v7_banner', customBanner);
+      localStorage.setItem('ksp_v8_banner', customBanner);
       document.getElementById('topBannerImg').src = customBanner;
       closeBannerModal();
       notify('Banner ပုံ ပြောင်းပြီးပါပြီ');
@@ -720,23 +723,30 @@
     document.getElementById('liveUpdatedLabel').textContent = `Updated: ${dd} ${hh12}:${minStr} ${ampm}`;
 
     const hugeEl = document.getElementById('liveHugeDigit');
+    const tick = Math.floor(Date.now() / 220);
     const isRollingSlot = (curMin >= 14*60 && curMin < 14*60+30) || (curMin >= 16*60+25 && curMin < 16*60+30);
     if (isRollingSlot) {
-      hugeEl.textContent = String(Math.floor(Date.now() / 450) % 100).padStart(2, '0');
+      hugeEl.textContent = String(tick % 100).padStart(2, '0');
       hugeEl.classList.add('rolling');
     } else {
-      hugeEl.textContent = '28';
+      hugeEl.textContent = String((28 + (tick % 3) - 1 + 100) % 100).padStart(2, '0');
       hugeEl.classList.remove('rolling');
     }
 
     // 12:01 PM
     const n12El = document.getElementById('num1201');
     const chk12El = document.getElementById('chk1201');
-    if (curMin >= 12*60+1) {
+    if (curMin >= 12*60+1 && curMin < 12*60+31) {
+      n12El.textContent = String((tick + 7) % 100).padStart(2, '0');
+      n12El.classList.add('rolling');
+      chk12El.style.display = 'none';
+    } else if (curMin >= 12*60+31) {
       n12El.textContent = today.r1201.n;
+      n12El.classList.remove('rolling');
       chk12El.style.display = 'inline';
     } else {
       n12El.textContent = '--';
+      n12El.classList.remove('rolling');
       chk12El.style.display = 'none';
     }
     document.getElementById('set1201').textContent = today.r1201.set;
@@ -747,24 +757,43 @@
     const chk16El = document.getElementById('chk1630');
     if (curMin >= 16*60+30 && today.r1630.n !== '--') {
       n16El.textContent = today.r1630.n;
+      n16El.classList.remove('rolling');
       chk16El.style.display = 'inline';
     } else {
       n16El.textContent = '--';
+      n16El.classList.remove('rolling');
       chk16El.style.display = 'none';
     }
     document.getElementById('set1630').textContent = today.r1630.set;
     document.getElementById('val1630').textContent = today.r1630.val;
 
     // Modern / Internet / TW
-    document.getElementById('m930').textContent = curMin >= 9*60+30 ? today.r930.m : '--';
-    document.getElementById('i930').textContent = curMin >= 9*60+30 ? today.r930.i : '--';
-    document.getElementById('tw930').textContent = curMin >= 9*60+30 ? today.r930.tw : '--';
+    const m930El = document.getElementById('m930');
+    const i930El = document.getElementById('i930');
+    const tw930El = document.getElementById('tw930');
+    m930El.textContent = curMin >= 9*60+30 ? today.r930.m : '--';
+    i930El.textContent = curMin >= 9*60+30 ? today.r930.i : '--';
+    tw930El.textContent = curMin >= 9*60+30 ? today.r930.tw : '--';
 
-    document.getElementById('m1400').textContent = curMin >= 14*60 ? today.r1400.m : '--';
-    document.getElementById('i1400').textContent = curMin >= 14*60 ? today.r1400.i : '--';
-    document.getElementById('tw1400').textContent = curMin >= 14*60+30 ? today.r1400.tw : '--';
+    const m1400El = document.getElementById('m1400');
+    const i1400El = document.getElementById('i1400');
+    const tw1400El = document.getElementById('tw1400');
+    if (curMin >= 14*60 && curMin < 14*60+30) {
+      m1400El.textContent = String((tick + 11) % 100).padStart(2,'0');
+      i1400El.textContent = String((tick + 23) % 100).padStart(2,'0');
+      tw1400El.textContent = String((tick + 37) % 100).padStart(2,'0');
+      m1400El.classList.add('roll-cell');
+      i1400El.classList.add('roll-cell');
+      tw1400El.classList.add('roll-cell');
+    } else {
+      m1400El.textContent = curMin >= 14*60 ? today.r1400.m : '--';
+      i1400El.textContent = curMin >= 14*60 ? today.r1400.i : '--';
+      tw1400El.textContent = curMin >= 14*60+30 ? today.r1400.tw : '--';
+      m1400El.classList.remove('roll-cell');
+      i1400El.classList.remove('roll-cell');
+      tw1400El.classList.remove('roll-cell');
+    }
 
-    // Past 14-day history list (excluding today)
     document.getElementById('twoWeekHistoryList').innerHTML = twoWeeks.slice(1).map(d => `
       <div class="box-line">
         <strong>${d.date} (${d.day}):</strong> 12:01 PM (${d.r1201.n}) • 4:30 PM (${d.r1630.n})<br>
@@ -780,7 +809,7 @@
       renderLiveScreen();
     }
   }
-  setInterval(updateClock, 500);
+  setInterval(updateClock, 220);
   updateClock();
 
   function renderCalendarTwoWeeks() {
@@ -821,7 +850,7 @@
       const r = new FileReader();
       r.onload = () => {
         mediaStore[cat].unshift(r.result);
-        localStorage.setItem('ksp_v7_media', JSON.stringify(mediaStore));
+        localStorage.setItem('ksp_v8_media', JSON.stringify(mediaStore));
         renderGallery(cat);
         notify('ပုံ ထည့်ပြီးပါပြီ');
       };
@@ -894,7 +923,7 @@
     const total = selSet.size * u;
     if (total > bal) return notify('လက်ကျန်ငွေ မလုံလောက်ပါ။ ငွေဖြည့်ပါ။');
     bal -= total;
-    localStorage.setItem('ksp_v7_bal', bal);
+    localStorage.setItem('ksp_v8_bal', bal);
     updateBalBadge();
     orderList.unshift({
       time: new Date().toLocaleTimeString(),
@@ -904,7 +933,7 @@
       phone: userAcc.phone,
       method: userAcc.method
     });
-    localStorage.setItem('ksp_v7_orders', JSON.stringify(orderList));
+    localStorage.setItem('ksp_v8_orders', JSON.stringify(orderList));
     selSet.clear();
     refreshGrid();
     renderMyOrders();
@@ -977,7 +1006,7 @@
     const phone = document.getElementById('accPhone').value.trim();
     if (!name || !phone) return notify('အမည်နှင့် ဖုန်းနံပါတ် ဖြည့်ပါ');
     userAcc = { method, name, phone };
-    localStorage.setItem('ksp_v7_acc', JSON.stringify(userAcc));
+    localStorage.setItem('ksp_v8_acc', JSON.stringify(userAcc));
     renderWalletView();
     notify('အကောင့် သိမ်းဆည်းပြီးပါပြီ');
   }
@@ -1001,7 +1030,7 @@
       tx6,
       status: 'pending'
     });
-    localStorage.setItem('ksp_v7_deps', JSON.stringify(depRequests));
+    localStorage.setItem('ksp_v8_deps', JSON.stringify(depRequests));
     document.getElementById('depAmt').value = '';
     document.getElementById('depTx6').value = '';
     updateBalBadge();
@@ -1053,8 +1082,8 @@
     if (!req || req.status !== 'pending') return;
     req.status = 'approved';
     bal += req.amount;
-    localStorage.setItem('ksp_v7_bal', bal);
-    localStorage.setItem('ksp_v7_deps', JSON.stringify(depRequests));
+    localStorage.setItem('ksp_v8_bal', bal);
+    localStorage.setItem('ksp_v8_deps', JSON.stringify(depRequests));
     updateBalBadge();
     renderAdminDash();
     if (document.getElementById('page-wallet').classList.contains('active')) renderMyDepHistory();
@@ -1065,7 +1094,7 @@
     const req = depRequests.find(r => r.id === id);
     if (!req || req.status !== 'pending') return;
     req.status = 'rejected';
-    localStorage.setItem('ksp_v7_deps', JSON.stringify(depRequests));
+    localStorage.setItem('ksp_v8_deps', JSON.stringify(depRequests));
     updateBalBadge();
     renderAdminDash();
     if (document.getElementById('page-wallet').classList.contains('active')) renderMyDepHistory();
@@ -1075,8 +1104,8 @@
   function saveAdminSecrets() {
     const nv = document.getElementById('setVipPass').value.trim();
     const na = document.getElementById('setAdmPin').value.trim();
-    if (nv) { vipPass = nv; localStorage.setItem('ksp_v7_vip', vipPass); }
-    if (na) { admPin = na; localStorage.setItem('ksp_v7_adm', admPin); }
+    if (nv) { vipPass = nv; localStorage.setItem('ksp_v8_vip', vipPass); }
+    if (na) { admPin = na; localStorage.setItem('ksp_v8_adm', admPin); }
     notify('Password များ သိမ်းဆည်းပြီးပါပြီ');
   }
 </script>
