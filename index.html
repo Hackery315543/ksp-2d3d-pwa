@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KSP 2D/3D Live</title>
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#080e1a" />
   <style>
     :root {
       --bg: #080e1a;
@@ -26,8 +26,7 @@
     .top-hdr {
       display: flex; justify-content: space-between; align-items: center;
       background: linear-gradient(180deg, #16233f, #0f182c);
-      border: 1px solid var(--border);
-      border-radius: 18px; padding: 10px 12px; margin-bottom: 10px;
+      border: 1px solid var(--border); border-radius: 18px; padding: 10px 12px; margin-bottom: 10px;
       box-shadow: 0 6px 16px rgba(0,0,0,0.4);
     }
     .brand-row { display: flex; align-items: center; gap: 10px; }
@@ -45,8 +44,7 @@
       background: linear-gradient(180deg, #10b981, #047857);
       border: none; color: #fff; padding: 7px 11px; border-radius: 12px;
       font-size: 12px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 4px 0 #064e3b, 0 5px 12px rgba(16,185,129,0.3);
-      transition: transform 0.08s, box-shadow 0.08s;
+      box-shadow: 0 4px 0 #064e3b;
     }
     .bal-chip:active { transform: translateY(3px); box-shadow: 0 1px 0 #064e3b; }
     .icon-sq {
@@ -54,19 +52,17 @@
       background: linear-gradient(180deg, #253659, #17233b);
       border: 1px solid rgba(255,255,255,0.12); color: var(--text);
       font-size: 16px; display: flex; align-items: center; justify-content: center;
-      cursor: pointer; position: relative;
-      box-shadow: 0 4px 0 #0d1526;
+      cursor: pointer; position: relative; box-shadow: 0 4px 0 #0d1526;
     }
     .icon-sq:active { transform: translateY(3px); box-shadow: 0 1px 0 #0d1526; }
     .adm-dot {
       position: absolute; top: -4px; right: -4px;
       background: #ef4444; color: #fff; font-size: 10px; font-weight: 900;
       min-width: 17px; height: 17px; border-radius: 99px;
-      display: none; align-items: center; justify-content: center;
-      border: 2px solid var(--bg);
+      display: none; align-items: center; justify-content: center; border: 2px solid var(--bg);
     }
 
-    /* Top Banner */
+    /* Banner */
     .top-banner-wrap {
       position: relative; border-radius: 16px; overflow: hidden;
       border: 1px solid var(--border); margin-bottom: 12px; background: var(--card);
@@ -81,30 +77,11 @@
     }
 
     /* Pages */
-    .page { display: none; animation: fadeIn 0.16s ease; }
+    .page { display: none; animation: fadeIn 0.15s ease; }
     .page.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* 3D Embossed Hero Live Card */
-    .hero-live {
-      background: linear-gradient(155deg, #162a4d, #0c162b);
-      border: 1px solid rgba(0,229,255,0.28);
-      border-radius: 22px; padding: 14px 16px; margin-bottom: 12px;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
-    }
-    .hero-top { display: flex; justify-content: space-between; align-items: center; }
-    .hero-status {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.4);
-      color: #34d399; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 800;
-    }
-    .hero-big-num {
-      font-size: 56px; font-weight: 900; color: #38bdf8; line-height: 1;
-      text-shadow: 0 4px 16px rgba(56,189,248,0.45);
-    }
-    .hero-sub { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 700; }
-
-    /* Home 3x2 3D Embossed Menu */
+    /* Home 3x2 3D Menu */
     .menu-3x2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
     .m-card {
       background: linear-gradient(180deg, #1a2847, #10192e);
@@ -130,7 +107,68 @@
     .ring-main { font-size: 16px; line-height: 1.1; }
     .m-label { font-size: 12px; font-weight: 800; color: var(--text); }
 
-    /* Cards & Result Layout */
+    /* Myanmar 2D Live Screen (Matches Left Side of Reference) */
+    .live-screen-wrap {
+      background: #f8fafc; color: #0f172a;
+      border-radius: 18px; overflow: hidden; margin-bottom: 12px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    }
+    .live-bar-hdr {
+      background: #334155; color: #fbbf24;
+      padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+      font-size: 16px; font-weight: 800;
+    }
+    .back-arr-btn {
+      background: none; border: none; color: #fff; font-size: 20px; font-weight: 900; cursor: pointer;
+    }
+    .live-center-hero {
+      padding: 18px 14px 12px; text-align: center; background: #ffffff;
+    }
+    .live-huge-digit {
+      font-size: 86px; font-weight: 900; color: #16a34a; line-height: 1;
+      letter-spacing: -2px;
+    }
+    .live-huge-digit.rolling { color: #0284c7; }
+    .live-upd-txt {
+      font-size: 12px; color: #64748b; font-weight: 700; margin-top: 10px;
+    }
+    .session-pair-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      padding: 6px 12px 12px; background: #ffffff;
+    }
+    .sess-box-light {
+      background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 10px; text-align: center;
+    }
+    .sess-box-title { font-size: 14px; font-weight: 800; color: #1e293b; margin-bottom: 6px; }
+    .sess-box-num { font-size: 32px; font-weight: 900; color: #f97316; line-height: 1.1; }
+    .sess-box-num.rolling { color: #0284c7; }
+    .sess-meta-grid {
+      margin-top: 8px; display: grid; grid-template-columns: auto 1fr;
+      gap: 2px 10px; font-size: 11px; text-align: left; color: #475569;
+    }
+    .sess-meta-grid strong { text-align: right; color: #1e293b; }
+
+    .mi-light-wrap {
+      padding: 0 12px 14px; background: #ffffff;
+    }
+    .mi-light-table {
+      width: 100%; border-collapse: collapse; background: #fff;
+      border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+      font-size: 13px;
+    }
+    .mi-light-table th {
+      color: #475569; font-weight: 700; padding: 8px 6px; border-bottom: 1px solid #e2e8f0; text-align: center;
+    }
+    .mi-light-table td {
+      padding: 9px 6px; border-bottom: 1px solid #f1f5f9; text-align: center; font-weight: 800;
+    }
+    .mi-light-table td.lbl-col { color: #334155; font-weight: 700; }
+    .mi-light-table td.m-col { color: #ea580c; }
+    .mi-light-table td.i-col { color: #ea580c; }
+    .mi-light-table td.tw-col { color: #16a34a; }
+
+    /* Cards & Result History */
     .sec-card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 18px; padding: 12px; margin-bottom: 12px;
@@ -138,21 +176,8 @@
     }
     .sec-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .sec-title { font-size: 15px; font-weight: 800; color: var(--gold); }
-    .date-hdr { font-size: 13px; font-weight: 800; color: var(--accent); margin: 10px 0 6px; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .res-box {
-      background: linear-gradient(180deg, #0e172a, #090f1d);
-      border: 1px solid var(--border); border-radius: 14px; padding: 10px; text-align: center;
-    }
-    .res-time { font-size: 12px; font-weight: 800; color: var(--gold); margin-bottom: 4px; display: flex; justify-content: center; align-items: center; gap: 5px; }
-    .res-val { font-size: 26px; font-weight: 900; color: #f97316; }
-    .res-val.rolling { color: #38bdf8; }
-    .res-sub { font-size: 10px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .date-hdr { font-size: 13px; font-weight: 800; color: var(--accent); margin: 12px 0 6px; }
     .chk-done { color: var(--green); font-weight: 900; }
-
-    .mi-table { width: 100%; border-collapse: collapse; background: var(--bg); border-radius: 12px; overflow: hidden; font-size: 12px; }
-    .mi-table th, .mi-table td { border: 1px solid var(--border); padding: 6px; text-align: center; }
-    .mi-table th { background: var(--card2); color: var(--gold); }
 
     /* 3D List */
     .three-row {
@@ -201,22 +226,19 @@
       width: 100%; background: linear-gradient(180deg, #38bdf8, #0284c7);
       color: #041018; border: none; padding: 12px; border-radius: 14px;
       font-size: 14px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 5px 0 #075985, 0 8px 16px rgba(2,132,199,0.35);
-      transition: transform 0.08s, box-shadow 0.08s;
+      box-shadow: 0 5px 0 #075985;
     }
     .btn-pri:active { transform: translateY(3px); box-shadow: 0 2px 0 #075985; }
     .btn-ok {
       width: 100%; background: linear-gradient(180deg, #34d399, #059669);
       color: #fff; border: none; padding: 12px; border-radius: 14px;
-      font-size: 13px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 5px 0 #064e3b;
+      font-size: 13px; font-weight: 900; cursor: pointer; box-shadow: 0 5px 0 #064e3b;
     }
     .btn-ok:active { transform: translateY(3px); box-shadow: 0 2px 0 #064e3b; }
     .btn-del {
       width: 100%; background: linear-gradient(180deg, #f87171, #dc2626);
       color: #fff; border: none; padding: 10px; border-radius: 12px;
-      font-size: 13px; font-weight: 800; cursor: pointer;
-      box-shadow: 0 4px 0 #7f1d1d;
+      font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #7f1d1d;
     }
     .btn-del:active { transform: translateY(2px); box-shadow: 0 2px 0 #7f1d1d; }
 
@@ -273,16 +295,6 @@
 
   <!-- HOME PAGE -->
   <div id="page-home" class="page active">
-    <div class="hero-live" onclick="goPage('live2d')" style="cursor:pointer;">
-      <div class="hero-top">
-        <div>
-          <div class="hero-status" id="heroStatus">((•)) 2D Live • အချိန်ဇယား</div>
-          <div class="hero-sub" id="heroSubText">9:30 AM • 12:01 PM • 2:00 PM • 4:30 PM</div>
-        </div>
-        <div class="hero-big-num" id="heroBigNum">--</div>
-      </div>
-    </div>
-
     <div class="menu-3x2">
       <div class="m-card" onclick="goPage('live2d')">
         <div class="ring-badge r-green"><span class="ring-top">Live</span><span class="ring-main">2D</span></div>
@@ -311,14 +323,70 @@
     </div>
   </div>
 
-  <!-- 2D LIVE & RESULTS (14 Days Limit) -->
+  <!-- MYANMAR 2D LIVE SCREEN -->
   <div id="page-live2d" class="page">
-    <div class="sec-card">
-      <div class="sec-hdr">
-        <div class="sec-title">2D Result (၂ ပတ်စာ မှတ်တမ်း)</div>
-        <button class="qp-btn" onclick="goPage('home')">← ပင်မ</button>
+    <div class="live-screen-wrap">
+      <div class="live-bar-hdr">
+        <button class="back-arr-btn" onclick="goPage('home')">←</button>
+        <span>Myanmar 2D Live</span>
       </div>
-      <div id="twoWeekResults"></div>
+
+      <div class="live-center-hero">
+        <div class="live-huge-digit" id="liveHugeDigit">28</div>
+        <div class="live-upd-txt" id="liveUpdatedLabel">Updated: 17-12-2026 15:00 PM</div>
+      </div>
+
+      <div class="session-pair-row">
+        <div class="sess-box-light">
+          <div class="sess-box-title">12:01 PM <span id="chk1201" class="chk-done">✓</span></div>
+          <div class="sess-box-num" id="num1201">03</div>
+          <div class="sess-meta-grid">
+            <span>SET</span><strong id="set1201">1439.50</strong>
+            <span>Value</span><strong id="val1201">27913.44</strong>
+          </div>
+        </div>
+        <div class="sess-box-light">
+          <div class="sess-box-title">4:30 PM <span id="chk1630" class="chk-done" style="display:none;">✓</span></div>
+          <div class="sess-box-num" id="num1630">--</div>
+          <div class="sess-meta-grid">
+            <span>SET</span><strong id="set1630">1440.82</strong>
+            <span>Value</span><strong id="val1630">36228.47</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="mi-light-wrap">
+        <table class="mi-light-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Modern</th>
+              <th>Internet</th>
+              <th>TW</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="lbl-col">9:30 AM</td>
+              <td class="m-col" id="m930">69</td>
+              <td class="i-col" id="i930">09</td>
+              <td class="tw-col" id="tw930">36</td>
+            </tr>
+            <tr>
+              <td class="lbl-col">2:00 PM</td>
+              <td class="m-col" id="m1400">16</td>
+              <td class="i-col" id="i1400">98</td>
+              <td class="tw-col" id="tw1400">--</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 14-Day History Below -->
+    <div class="sec-card">
+      <div class="sec-title">ပြီးခဲ့သော ၂ ပတ်စာ မှတ်တမ်း</div>
+      <div id="twoWeekHistoryList"></div>
     </div>
   </div>
 
@@ -340,7 +408,7 @@
         <div class="sec-title">3D Result (ထွက်ရှိပြီး ဂဏန်းများ)</div>
         <button class="qp-btn" onclick="goPage('home')">← ပင်မ</button>
       </div>
-      <p style="font-size:11px; color:var(--muted); margin-bottom:10px;">လက်ရှိအချိန်အထိ ထွက်ရှိပြီး 3D ရလဒ်များကိုသာ ပြသပါသည်။</p>
+      <p style="font-size:11px; color:var(--muted); margin-bottom:10px;">လက်ရှိနေ့ရက်အထိ ထွက်ရှိပြီး 3D ရလဒ်များကိုသာ ပြသပါသည်။</p>
       <div id="released3dList"></div>
     </div>
   </div>
@@ -435,7 +503,7 @@
     </div>
   </div>
 
-  <!-- WALLET & DEPOSIT (Admin Approval Flow) -->
+  <!-- WALLET & DEPOSIT -->
   <div id="page-wallet" class="page">
     <div class="sec-card" id="walletReg">
       <div class="sec-title">KBZPay / WavePay ဖုန်းနံပါတ် ချိတ်ဆက်ရန်</div>
@@ -528,40 +596,60 @@
 <script>
   const RECEIVER_PHONE = '09409700002';
   let selSet = new Set();
-  let bal = Number(localStorage.getItem('ksp_v5_bal') || 0);
-  let userAcc = JSON.parse(localStorage.getItem('ksp_v5_acc') || 'null');
-  let orderList = JSON.parse(localStorage.getItem('ksp_v5_orders') || '[]');
-  let depRequests = JSON.parse(localStorage.getItem('ksp_v5_deps') || '[]');
-  let vipPass = localStorage.getItem('ksp_v5_vip') || '1234';
-  let admPin = localStorage.getItem('ksp_v5_adm') || '9999';
-  let customBanner = localStorage.getItem('ksp_v5_banner') || '';
-  let mediaStore = JSON.parse(localStorage.getItem('ksp_v5_media') || '{"thai":[],"past":[],"vip":[]}');
+  let bal = Number(localStorage.getItem('ksp_v7_bal') || 0);
+  let userAcc = JSON.parse(localStorage.getItem('ksp_v7_acc') || 'null');
+  let orderList = JSON.parse(localStorage.getItem('ksp_v7_orders') || '[]');
+  let depRequests = JSON.parse(localStorage.getItem('ksp_v7_deps') || '[]');
+  let vipPass = localStorage.getItem('ksp_v7_vip') || '1234';
+  let admPin = localStorage.getItem('ksp_v7_adm') || '9999';
+  let customBanner = localStorage.getItem('ksp_v7_banner') || '';
+  let mediaStore = JSON.parse(localStorage.getItem('ksp_v7_media') || '{"thai":[],"past":[],"vip":[]}');
 
   const POWER = ['05','50','16','61','27','72','38','83','49','94'];
   const NAKHAT = ['07','70','18','81','24','42','35','53','69','96'];
   const APU = ['00','11','22','33','44','55','66','77','88','99'];
   const NYI = ['01','10','12','21','23','32','34','43','45','54','56','65','67','76','78','87','89','98','90','09'];
+  const DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
-  const sampleTwoWeeks = [
-    { date: '2026-12-17', day: 'Thursday', r930: { m:'69', i:'09', tw:'36' }, r1201: { n:'03', set:'1439.50', val:'27913.44' }, r1400: { m:'16', i:'98', tw:'27' }, r1630: { n:'--', set:'--', val:'--' } },
-    { date: '2026-12-16', day: 'Wednesday', r930: { m:'21', i:'78', tw:'54' }, r1201: { n:'74', set:'1442.10', val:'31024.18' }, r1400: { m:'13', i:'60', tw:'82' }, r1630: { n:'29', set:'1445.29', val:'38490.55' } },
-    { date: '2026-12-15', day: 'Tuesday', r930: { m:'18', i:'44', tw:'69' }, r1201: { n:'05', set:'1441.50', val:'23305.97' }, r1400: { m:'68', i:'58', tw:'94' }, r1630: { n:'94', set:'1441.49', val:'41744.32' } },
-    { date: '2026-12-14', day: 'Monday', r930: { m:'30', i:'12', tw:'77' }, r1201: { n:'66', set:'1444.96', val:'24816.29' }, r1400: { m:'45', i:'89', tw:'01' }, r1630: { n:'37', set:'1450.43', val:'43237.99' } },
-    { date: '2026-12-11', day: 'Friday', r930: { m:'14', i:'52', tw:'80' }, r1201: { n:'48', set:'1448.12', val:'29104.11' }, r1400: { m:'22', i:'71', tw:'39' }, r1630: { n:'63', set:'1452.63', val:'46812.40' } },
-    { date: '2026-12-10', day: 'Thursday', r930: { m:'09', i:'33', tw:'61' }, r1201: { n:'19', set:'1451.05', val:'33219.70' }, r1400: { m:'57', i:'84', tw:'26' }, r1630: { n:'82', set:'1455.82', val:'50194.25' } },
-    { date: '2026-12-09', day: 'Wednesday', r930: { m:'73', i:'28', tw:'46' }, r1201: { n:'52', set:'1456.40', val:'27650.88' }, r1400: { m:'91', i:'15', tw:'64' }, r1630: { n:'14', set:'1458.14', val:'41980.12' } },
-    { date: '2026-12-08', day: 'Tuesday', r930: { m:'62', i:'17', tw:'88' }, r1201: { n:'90', set:'1460.22', val:'35112.60' }, r1400: { m:'38', i:'49', tw:'75' }, r1630: { n:'76', set:'1462.76', val:'48730.05' } },
-    { date: '2026-12-07', day: 'Monday', r930: { m:'24', i:'59', tw:'03' }, r1201: { n:'31', set:'1464.80', val:'26490.33' }, r1400: { m:'67', i:'82', tw:'19' }, r1630: { n:'45', set:'1466.45', val:'39840.77' } },
-    { date: '2026-12-04', day: 'Friday', r930: { m:'10', i:'61', tw:'17' }, r1201: { n:'81', set:'1467.28', val:'25501.41' }, r1400: { m:'35', i:'85', tw:'72' }, r1630: { n:'28', set:'1467.22', val:'44078.82' } }
-  ].slice(0, 14);
+  function formatIsoDate(d) {
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
 
-  const threeDEntries = [
-    { date: '2026-12-05', num: '000', releaseAt: '2026-12-05T16:30:00' },
-    { date: '2026-12-01', num: '375', releaseAt: '2026-12-01T16:30:00' },
-    { date: '2026-11-16', num: '654', releaseAt: '2026-11-16T16:30:00' },
-    { date: '2026-11-01', num: '224', releaseAt: '2026-11-01T16:30:00' },
-    { date: '2026-12-20', num: '918', releaseAt: '2026-12-20T16:30:00' }
-  ];
+  function buildTwoWeekData() {
+    const base = new Date();
+    const presets = [
+      { r930: { m:'69', i:'09', tw:'36' }, r1201: { n:'03', set:'1439.50', val:'27913.44' }, r1400: { m:'16', i:'98', tw:'--' }, r1630: { n:'--', set:'1440.82', val:'36228.47' } },
+      { r930: { m:'21', i:'78', tw:'54' }, r1201: { n:'74', set:'1442.10', val:'31024.18' }, r1400: { m:'13', i:'60', tw:'82' }, r1630: { n:'29', set:'1445.29', val:'38490.55' } },
+      { r930: { m:'18', i:'44', tw:'69' }, r1201: { n:'05', set:'1441.50', val:'23305.97' }, r1400: { m:'68', i:'58', tw:'94' }, r1630: { n:'94', set:'1441.49', val:'41744.32' } },
+      { r930: { m:'30', i:'12', tw:'77' }, r1201: { n:'66', set:'1444.96', val:'24816.29' }, r1400: { m:'45', i:'89', tw:'01' }, r1630: { n:'37', set:'1450.43', val:'43237.99' } },
+      { r930: { m:'14', i:'52', tw:'80' }, r1201: { n:'48', set:'1448.12', val:'29104.11' }, r1400: { m:'22', i:'71', tw:'39' }, r1630: { n:'63', set:'1452.63', val:'46812.40' } },
+      { r930: { m:'09', i:'33', tw:'61' }, r1201: { n:'19', set:'1451.05', val:'33219.70' }, r1400: { m:'57', i:'84', tw:'26' }, r1630: { n:'82', set:'1455.82', val:'50194.25' } },
+      { r930: { m:'73', i:'28', tw:'46' }, r1201: { n:'52', set:'1456.40', val:'27650.88' }, r1400: { m:'91', i:'15', tw:'64' }, r1630: { n:'14', set:'1458.14', val:'41980.12' } },
+      { r930: { m:'62', i:'17', tw:'88' }, r1201: { n:'90', set:'1460.22', val:'35112.60' }, r1400: { m:'38', i:'49', tw:'75' }, r1630: { n:'76', set:'1462.76', val:'48730.05' } },
+      { r930: { m:'24', i:'59', tw:'03' }, r1201: { n:'31', set:'1464.80', val:'26490.33' }, r1400: { m:'67', i:'82', tw:'19' }, r1630: { n:'45', set:'1466.45', val:'39840.77' } },
+      { r930: { m:'10', i:'61', tw:'17' }, r1201: { n:'81', set:'1467.28', val:'25501.41' }, r1400: { m:'35', i:'85', tw:'72' }, r1630: { n:'28', set:'1467.22', val:'44078.82' } },
+      { r930: { m:'41', i:'25', tw:'90' }, r1201: { n:'56', set:'1463.10', val:'28410.12' }, r1400: { m:'19', i:'74', tw:'58' }, r1630: { n:'84', set:'1465.84', val:'42108.15' } },
+      { r930: { m:'83', i:'04', tw:'62' }, r1201: { n:'12', set:'1459.45', val:'26904.60' }, r1400: { m:'47', i:'31', tw:'79' }, r1630: { n:'51', set:'1448.51', val:'51204.90' } },
+      { r930: { m:'55', i:'66', tw:'11' }, r1201: { n:'77', set:'1454.88', val:'30118.22' }, r1400: { m:'29', i:'80', tw:'43' }, r1630: { n:'68', set:'1457.68', val:'45320.14' } },
+      { r930: { m:'07', i:'92', tw:'48' }, r1201: { n:'34', set:'1450.20', val:'27455.09' }, r1400: { m:'61', i:'14', tw:'85' }, r1630: { n:'92', set:'1452.92', val:'47890.66' } }
+    ];
+    const list = [];
+    for (let i = 0; i < 14; i++) {
+      const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() - i);
+      const p = presets[i % presets.length];
+      list.push({ date: formatIsoDate(dt), day: DAY_NAMES[dt.getDay()], isToday: i === 0, ...p });
+    }
+    return list;
+  }
+
+  function buildThreeDList() {
+    const base = new Date();
+    const nums = ['000','375','654','224','819','462','705','138'];
+    return nums.map((num, idx) => {
+      const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() - (idx * 3 + 1));
+      return { date: formatIsoDate(dt), num };
+    });
+  }
 
   function notify(msg) {
     const el = document.getElementById('toast');
@@ -582,7 +670,7 @@
     if (el) el.classList.add('active');
     const nav = document.getElementById('nav-' + p);
     if (nav) nav.classList.add('active');
-    if (p === 'live2d') renderTwoWeekResults();
+    if (p === 'live2d') renderLiveScreen();
     if (p === 'calendar2d') renderCalendarTwoWeeks();
     if (p === 'result3d') renderReleased3D();
     if (p === 'wallet') renderWalletView();
@@ -600,7 +688,7 @@
     const u = document.getElementById('bannerUrlInput').value.trim();
     if (!u) return notify('ပုံ Link ထည့်ပါ');
     customBanner = u;
-    localStorage.setItem('ksp_v5_banner', u);
+    localStorage.setItem('ksp_v7_banner', u);
     document.getElementById('topBannerImg').src = u;
     closeBannerModal();
     notify('Banner ပုံ ပြောင်းပြီးပါပြီ');
@@ -610,7 +698,7 @@
     const reader = new FileReader();
     reader.onload = () => {
       customBanner = reader.result;
-      localStorage.setItem('ksp_v5_banner', customBanner);
+      localStorage.setItem('ksp_v7_banner', customBanner);
       document.getElementById('topBannerImg').src = customBanner;
       closeBannerModal();
       notify('Banner ပုံ ပြောင်းပြီးပါပြီ');
@@ -618,90 +706,86 @@
     reader.readAsDataURL(files[0]);
   }
 
-  function getSlotState(curMin, startMin, finalVal, secOffset) {
-    const endSettleMin = startMin + 30;
-    if (curMin < startMin) return { text: '--', done: false, rolling: false };
-    if (curMin < endSettleMin && finalVal !== '--') {
-      const rollNum = String((Math.floor(Date.now() / 450) + secOffset) % 100).padStart(2, '0');
-      return { text: rollNum, done: false, rolling: true };
-    }
-    if (finalVal === '--') return { text: '--', done: false, rolling: false };
-    return { text: finalVal, done: true, rolling: false };
-  }
-
-  function renderTwoWeekResults() {
+  function renderLiveScreen() {
     const now = new Date();
     const curMin = now.getHours() * 60 + now.getMinutes();
-    const todayIso = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    const twoWeeks = buildTwoWeekData();
+    const today = twoWeeks[0];
 
-    document.getElementById('twoWeekResults').innerHTML = sampleTwoWeeks.map(d => {
-      const isToday = d.date === todayIso;
-      const s12 = isToday ? getSlotState(curMin, 12*60+1, d.r1201.n, 3) : { text: d.r1201.n, done: d.r1201.n !== '--', rolling: false };
-      const s16 = isToday ? getSlotState(curMin, 16*60+30, d.r1630.n, 7) : { text: d.r1630.n, done: d.r1630.n !== '--', rolling: false };
-      const m930 = isToday ? getSlotState(curMin, 9*60+30, d.r930.m, 1) : { text: d.r930.m, done: true, rolling: false };
-      const i930 = isToday ? getSlotState(curMin, 9*60+30, d.r930.i, 2) : { text: d.r930.i, done: true, rolling: false };
-      const t930 = isToday ? getSlotState(curMin, 9*60+30, d.r930.tw, 4) : { text: d.r930.tw, done: true, rolling: false };
-      const m14 = isToday ? getSlotState(curMin, 14*60, d.r1400.m, 5) : { text: d.r1400.m, done: true, rolling: false };
-      const i14 = isToday ? getSlotState(curMin, 14*60, d.r1400.i, 6) : { text: d.r1400.i, done: true, rolling: false };
-      const t14 = isToday ? getSlotState(curMin, 14*60, d.r1400.tw, 8) : { text: d.r1400.tw, done: true, rolling: false };
+    const dd = `${String(now.getDate()).padStart(2,'0')}-${String(now.getMonth()+1).padStart(2,'0')}-${now.getFullYear()}`;
+    const hh = now.getHours();
+    const minStr = String(now.getMinutes()).padStart(2,'0');
+    const ampm = hh >= 12 ? 'PM' : 'AM';
+    const hh12 = String(hh % 12 || 12).padStart(2,'0');
+    document.getElementById('liveUpdatedLabel').textContent = `Updated: ${dd} ${hh12}:${minStr} ${ampm}`;
 
-      return `
-        <div class="date-hdr">${d.date} ${d.day}</div>
-        <div class="two-col">
-          <div class="res-box">
-            <div class="res-time">12:01 PM ${s12.done ? '<span class="chk-done">✓</span>' : ''}</div>
-            <div class="res-val ${s12.rolling ? 'rolling' : ''}">${s12.text}</div>
-            <div class="res-sub">SET ${s12.text !== '--' ? d.r1201.set : '–'}<br>Value ${s12.text !== '--' ? d.r1201.val : '–'}</div>
-          </div>
-          <div class="res-box">
-            <div class="res-time">4:30 PM ${s16.done ? '<span class="chk-done">✓</span>' : ''}</div>
-            <div class="res-val ${s16.rolling ? 'rolling' : ''}">${s16.text}</div>
-            <div class="res-sub">SET ${s16.text !== '--' ? d.r1630.set : '–'}<br>Value ${s16.text !== '--' ? d.r1630.val : '–'}</div>
-          </div>
-        </div>
-        <table class="mi-table">
-          <tr><th>Time</th><th>Modern</th><th>Internet</th><th>TW</th></tr>
-          <tr><td>9:30 AM ${m930.done ? '<span class="chk-done">✓</span>' : ''}</td><td>${m930.text}</td><td>${i930.text}</td><td>${t930.text}</td></tr>
-          <tr><td>2:00 PM ${m14.done ? '<span class="chk-done">✓</span>' : ''}</td><td>${m14.text}</td><td>${i14.text}</td><td>${t14.text}</td></tr>
-        </table>
-      `;
-    }).join('');
+    const hugeEl = document.getElementById('liveHugeDigit');
+    const isRollingSlot = (curMin >= 14*60 && curMin < 14*60+30) || (curMin >= 16*60+25 && curMin < 16*60+30);
+    if (isRollingSlot) {
+      hugeEl.textContent = String(Math.floor(Date.now() / 450) % 100).padStart(2, '0');
+      hugeEl.classList.add('rolling');
+    } else {
+      hugeEl.textContent = '28';
+      hugeEl.classList.remove('rolling');
+    }
+
+    // 12:01 PM
+    const n12El = document.getElementById('num1201');
+    const chk12El = document.getElementById('chk1201');
+    if (curMin >= 12*60+1) {
+      n12El.textContent = today.r1201.n;
+      chk12El.style.display = 'inline';
+    } else {
+      n12El.textContent = '--';
+      chk12El.style.display = 'none';
+    }
+    document.getElementById('set1201').textContent = today.r1201.set;
+    document.getElementById('val1201').textContent = today.r1201.val;
+
+    // 4:30 PM
+    const n16El = document.getElementById('num1630');
+    const chk16El = document.getElementById('chk1630');
+    if (curMin >= 16*60+30 && today.r1630.n !== '--') {
+      n16El.textContent = today.r1630.n;
+      chk16El.style.display = 'inline';
+    } else {
+      n16El.textContent = '--';
+      chk16El.style.display = 'none';
+    }
+    document.getElementById('set1630').textContent = today.r1630.set;
+    document.getElementById('val1630').textContent = today.r1630.val;
+
+    // Modern / Internet / TW
+    document.getElementById('m930').textContent = curMin >= 9*60+30 ? today.r930.m : '--';
+    document.getElementById('i930').textContent = curMin >= 9*60+30 ? today.r930.i : '--';
+    document.getElementById('tw930').textContent = curMin >= 9*60+30 ? today.r930.tw : '--';
+
+    document.getElementById('m1400').textContent = curMin >= 14*60 ? today.r1400.m : '--';
+    document.getElementById('i1400').textContent = curMin >= 14*60 ? today.r1400.i : '--';
+    document.getElementById('tw1400').textContent = curMin >= 14*60+30 ? today.r1400.tw : '--';
+
+    // Past 14-day history list (excluding today)
+    document.getElementById('twoWeekHistoryList').innerHTML = twoWeeks.slice(1).map(d => `
+      <div class="box-line">
+        <strong>${d.date} (${d.day}):</strong> 12:01 PM (${d.r1201.n}) • 4:30 PM (${d.r1630.n})<br>
+        <span style="color:var(--muted);">9:30 AM M/I/TW: ${d.r930.m}/${d.r930.i}/${d.r930.tw} • 2:00 PM M/I/TW: ${d.r1400.m}/${d.r1400.i}/${d.r1400.tw}</span>
+      </div>
+    `).join('');
   }
 
   function updateClock() {
     const now = new Date();
     document.getElementById('nowClock').textContent = now.toLocaleDateString('en-GB') + ' • ' + now.toTimeString().slice(0,8);
-    const curMin = now.getHours() * 60 + now.getMinutes();
-    const today = sampleTwoWeeks[0];
-
-    const hNum = document.getElementById('heroBigNum');
-    const hStat = document.getElementById('heroStatus');
-    if (curMin >= 16*60+30) {
-      hNum.textContent = today.r1630.n !== '--' ? today.r1630.n : '--';
-      hStat.textContent = '((•)) 4:30 PM ရလဒ်';
-    } else if (curMin >= 14*60 && curMin < 14*60+30) {
-      hNum.textContent = String((Math.floor(Date.now()/400)) % 100).padStart(2,'0');
-      hStat.textContent = '((•)) 2:00 PM Live လှုပ်ရှားနေသည်';
-    } else if (curMin >= 12*60+1) {
-      hNum.textContent = today.r1201.n;
-      hStat.textContent = '((•)) 12:01 PM ရလဒ် ✓';
-    } else if (curMin >= 9*60+30) {
-      hNum.textContent = today.r930.m;
-      hStat.textContent = '((•)) 9:30 AM စတင်ပြီး ✓';
-    } else {
-      hNum.textContent = '--';
-      hStat.textContent = '((•)) စောင့်ဆိုင်းနေသည်';
-    }
-
     if (document.getElementById('page-live2d').classList.contains('active')) {
-      renderTwoWeekResults();
+      renderLiveScreen();
     }
   }
   setInterval(updateClock, 500);
   updateClock();
 
   function renderCalendarTwoWeeks() {
-    document.getElementById('calTwoWeeks').innerHTML = sampleTwoWeeks.map(d => `
+    const twoWeeks = buildTwoWeekData();
+    document.getElementById('calTwoWeeks').innerHTML = twoWeeks.map(d => `
       <div class="box-line">
         <strong>${d.date} (${d.day}):</strong> 12:01 PM (${d.r1201.n}) • 4:30 PM (${d.r1630.n})<br>
         <span style="color:var(--muted);">9:30 AM M/I/TW: ${d.r930.m}/${d.r930.i}/${d.r930.tw} • 2:00 PM M/I/TW: ${d.r1400.m}/${d.r1400.i}/${d.r1400.tw}</span>
@@ -710,9 +794,8 @@
   }
 
   function renderReleased3D() {
-    const nowTime = Date.now();
-    const visible3D = threeDEntries.filter(item => new Date(item.releaseAt).getTime() <= nowTime);
-    document.getElementById('released3dList').innerHTML = visible3D.map(item => `
+    const list = buildThreeDList();
+    document.getElementById('released3dList').innerHTML = list.map(item => `
       <div class="three-row"><span class="three-date">${item.date}</span><span class="three-num">${item.num}</span></div>
     `).join('');
   }
@@ -738,7 +821,7 @@
       const r = new FileReader();
       r.onload = () => {
         mediaStore[cat].unshift(r.result);
-        localStorage.setItem('ksp_v5_media', JSON.stringify(mediaStore));
+        localStorage.setItem('ksp_v7_media', JSON.stringify(mediaStore));
         renderGallery(cat);
         notify('ပုံ ထည့်ပြီးပါပြီ');
       };
@@ -811,7 +894,7 @@
     const total = selSet.size * u;
     if (total > bal) return notify('လက်ကျန်ငွေ မလုံလောက်ပါ။ ငွေဖြည့်ပါ။');
     bal -= total;
-    localStorage.setItem('ksp_v5_bal', bal);
+    localStorage.setItem('ksp_v7_bal', bal);
     updateBalBadge();
     orderList.unshift({
       time: new Date().toLocaleTimeString(),
@@ -821,7 +904,7 @@
       phone: userAcc.phone,
       method: userAcc.method
     });
-    localStorage.setItem('ksp_v5_orders', JSON.stringify(orderList));
+    localStorage.setItem('ksp_v7_orders', JSON.stringify(orderList));
     selSet.clear();
     refreshGrid();
     renderMyOrders();
@@ -894,7 +977,7 @@
     const phone = document.getElementById('accPhone').value.trim();
     if (!name || !phone) return notify('အမည်နှင့် ဖုန်းနံပါတ် ဖြည့်ပါ');
     userAcc = { method, name, phone };
-    localStorage.setItem('ksp_v5_acc', JSON.stringify(userAcc));
+    localStorage.setItem('ksp_v7_acc', JSON.stringify(userAcc));
     renderWalletView();
     notify('အကောင့် သိမ်းဆည်းပြီးပါပြီ');
   }
@@ -918,7 +1001,7 @@
       tx6,
       status: 'pending'
     });
-    localStorage.setItem('ksp_v5_deps', JSON.stringify(depRequests));
+    localStorage.setItem('ksp_v7_deps', JSON.stringify(depRequests));
     document.getElementById('depAmt').value = '';
     document.getElementById('depTx6').value = '';
     updateBalBadge();
@@ -926,7 +1009,6 @@
     notify('Admin ထံသို့ ငွေဖြည့်တောင်းဆိုချက် ပို့ပြီးပါပြီ');
   }
 
-  // Admin
   function openAdmin() { document.getElementById('adminModal').classList.add('active'); }
   function closeAdmin() { document.getElementById('adminModal').classList.remove('active'); }
   function admLogin() {
@@ -971,8 +1053,8 @@
     if (!req || req.status !== 'pending') return;
     req.status = 'approved';
     bal += req.amount;
-    localStorage.setItem('ksp_v5_bal', bal);
-    localStorage.setItem('ksp_v5_deps', JSON.stringify(depRequests));
+    localStorage.setItem('ksp_v7_bal', bal);
+    localStorage.setItem('ksp_v7_deps', JSON.stringify(depRequests));
     updateBalBadge();
     renderAdminDash();
     if (document.getElementById('page-wallet').classList.contains('active')) renderMyDepHistory();
@@ -983,7 +1065,7 @@
     const req = depRequests.find(r => r.id === id);
     if (!req || req.status !== 'pending') return;
     req.status = 'rejected';
-    localStorage.setItem('ksp_v5_deps', JSON.stringify(depRequests));
+    localStorage.setItem('ksp_v7_deps', JSON.stringify(depRequests));
     updateBalBadge();
     renderAdminDash();
     if (document.getElementById('page-wallet').classList.contains('active')) renderMyDepHistory();
@@ -993,8 +1075,8 @@
   function saveAdminSecrets() {
     const nv = document.getElementById('setVipPass').value.trim();
     const na = document.getElementById('setAdmPin').value.trim();
-    if (nv) { vipPass = nv; localStorage.setItem('ksp_v5_vip', vipPass); }
-    if (na) { admPin = na; localStorage.setItem('ksp_v5_adm', admPin); }
+    if (nv) { vipPass = nv; localStorage.setItem('ksp_v7_vip', vipPass); }
+    if (na) { admPin = na; localStorage.setItem('ksp_v7_adm', admPin); }
     notify('Password များ သိမ်းဆည်းပြီးပါပြီ');
   }
 </script>
